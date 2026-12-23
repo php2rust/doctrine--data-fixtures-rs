@@ -1,7 +1,9 @@
 # rust file	package	upstream path	reference
+src/event/listener/mongodb_reference_listener.rs	doctrine/data-fixtures	src/Event/Listener/MongoDBReferenceListener.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/event/listener/orm_reference_listener.rs	doctrine/data-fixtures	src/Event/Listener/ORMReferenceListener.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/exception.rs	doctrine/data-fixtures	src/Exception/CircularReferenceException.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/executor/mod.rs	doctrine/data-fixtures	src/Executor/AbstractExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/executor/mongodb_executor.rs	doctrine/data-fixtures	src/Executor/MongoDBExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/ORMExecutorCommon.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/ORMExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/MultipleTransactionORMExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
@@ -15,6 +17,9 @@ src/loader.rs	doctrine/data-fixtures	src/Loader.php	bf7ac3a050b54b261cedfb3d0a44
 src/proxy_reference_repository.rs	doctrine/data-fixtures	src/ProxyReferenceRepository.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/purger/mod.rs	doctrine/data-fixtures	src/Purger/PurgerInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/purger/mod.rs	doctrine/data-fixtures	src/Purger/ORMPurgerInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/purger/mongodb_purger.rs	doctrine/data-fixtures	src/Purger/MongoDBPurger.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/purger/mongodb_purger.rs	doctrine/data-fixtures	src/Purger/MongoDBPurgeMode.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/purger/mongodb_purger.rs	doctrine/data-fixtures	src/Purger/MongoDBPurgerInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/purger/orm_purger.rs	doctrine/data-fixtures	src/Purger/ORMPurger.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/reference_repository.rs	doctrine/data-fixtures	src/ReferenceRepository.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/sorter/topological_sorter.rs	doctrine/data-fixtures	src/Sorter/TopologicalSorter.php	bf7ac3a050b54b261cedfb3d0a44733819062275
@@ -42,6 +47,8 @@ tests/dependent_fixture_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures
 tests/dry_run_orm_executor_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Executor/DryRunORMExecutorTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/fixture_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/FixtureTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/loader_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/LoaderTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+tests/mongodb_purger_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Purger/MongoDBPurgerTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+tests/mongodb_purger_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/TestDocument/Role.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/ordered_fixture_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/OrderedFixtureTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/orm_executor_shared_fixture_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Executor/ORMExecutorSharedFixtureTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/orm_executor_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Executor/ORMExecutorTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275

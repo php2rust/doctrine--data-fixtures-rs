@@ -2,6 +2,8 @@
 //!
 //! Upstream: doctrine/data-fixtures src/Purger/PurgerInterface.php src/Purger/ORMPurgerInterface.php
 
+#[cfg(feature = "mongodb-odm")]
+mod mongodb_purger;
 mod orm_purger;
 
 #[expect(
@@ -10,6 +12,8 @@ mod orm_purger;
 )]
 use std::sync::Arc;
 
+#[cfg(feature = "mongodb-odm")]
+pub use mongodb_purger::{MongoDbPurgeMode, MongoDbPurger, MongoDbPurgerInterface};
 pub use orm_purger::{OrmPurger, PurgeMode};
 use php_value::Thrown;
 use php2rust_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
