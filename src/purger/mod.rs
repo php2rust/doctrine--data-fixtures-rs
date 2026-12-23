@@ -1,0 +1,32 @@
+//! `Doctrine\Common\DataFixtures\Purger`.
+//!
+//! Upstream: doctrine/data-fixtures src/Purger/PurgerInterface.php src/Purger/ORMPurgerInterface.php
+
+mod orm_purger;
+
+#[expect(
+    clippy::disallowed_types,
+    reason = "the entity manager is a PHP object, shared by the executor and the purger"
+)]
+use std::sync::Arc;
+
+pub use orm_purger::{OrmPurger, PurgeMode};
+use php_value::Thrown;
+use php2rust_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
+
+/// `Doctrine\Common\DataFixtures\Purger\PurgerInterface`.
+pub trait PurgerInterface: Send + Sync {
+    /// Purges the data from the database for the given `EntityManager`.
+    fn purge(&self) -> BoxFuture<'_, Result<(), Thrown>>;
+}
+
+/// `Doctrine\Common\DataFixtures\Purger\ORMPurgerInterface`.
+pub trait OrmPurgerInterface: PurgerInterface {
+    /// Sets the `EntityManagerInterface` instance this purger instance
+    /// should use.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the entity manager is a PHP object, shared by the executor and the purger"
+    )]
+    fn set_entity_manager(&self, em: Arc<dyn EntityManagerInterface>);
+}
