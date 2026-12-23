@@ -1,29 +1,29 @@
 # doctrine/data-fixtures at bf7ac3a050b54b261cedfb3d0a44733819062275: upstream file	classes	code lines	status	rust files
-src/AbstractFixture.php	AbstractFixture	33	pending	
-src/DependentFixtureInterface.php	DependentFixtureInterface	6	pending	
+src/AbstractFixture.php	AbstractFixture	33	ported	src/fixture.rs
+src/DependentFixtureInterface.php	DependentFixtureInterface	6	ported	src/fixture.rs
 src/Event/Listener/MongoDBReferenceListener.php	MongoDBReferenceListener	29	pending	
-src/Event/Listener/ORMReferenceListener.php	ORMReferenceListener	29	pending	
-src/Exception/CircularReferenceException.php	CircularReferenceException	6	pending	
-src/Executor/AbstractExecutor.php	AbstractExecutor	66	pending	
-src/Executor/DryRunORMExecutor.php	DryRunORMExecutor	23	pending	
+src/Event/Listener/ORMReferenceListener.php	ORMReferenceListener	29	ported	src/event/listener/orm_reference_listener.rs
+src/Exception/CircularReferenceException.php	CircularReferenceException	6	ported	src/exception.rs
+src/Executor/AbstractExecutor.php	AbstractExecutor	66	ported	src/executor/mod.rs
+src/Executor/DryRunORMExecutor.php	DryRunORMExecutor	23	ported	src/executor/orm_executors.rs
 src/Executor/MongoDBExecutor.php	MongoDBExecutor	43	pending	
-src/Executor/MultipleTransactionORMExecutor.php	MultipleTransactionORMExecutor	17	pending	
-src/Executor/ORMExecutor.php	ORMExecutor	19	pending	
-src/Executor/ORMExecutorCommon.php	ORMExecutorCommon	43	pending	
+src/Executor/MultipleTransactionORMExecutor.php	MultipleTransactionORMExecutor	17	ported	src/executor/orm_executors.rs
+src/Executor/ORMExecutor.php	ORMExecutor	19	ported	src/executor/orm_executors.rs
+src/Executor/ORMExecutorCommon.php	ORMExecutorCommon	43	ported	src/executor/orm_executors.rs
 src/Executor/PHPCRExecutor.php	PHPCRExecutor	38	pending	
-src/FixtureInterface.php	FixtureInterface	7	pending	
-src/Loader.php	Loader	261	pending	
-src/OrderedFixtureInterface.php	OrderedFixtureInterface	6	pending	
-src/ProxyReferenceRepository.php	ProxyReferenceRepository	50	pending	
+src/FixtureInterface.php	FixtureInterface	7	ported	src/fixture.rs
+src/Loader.php	Loader	261	ported	src/loader.rs
+src/OrderedFixtureInterface.php	OrderedFixtureInterface	6	ported	src/fixture.rs
+src/ProxyReferenceRepository.php	ProxyReferenceRepository	50	ported	src/proxy_reference_repository.rs
 src/Purger/MongoDBPurgeMode.php	MongoDBPurgeMode	7	pending	
 src/Purger/MongoDBPurger.php	MongoDBPurger	58	pending	
 src/Purger/MongoDBPurgerInterface.php	MongoDBPurgerInterface	7	pending	
-src/Purger/ORMPurger.php	ORMPurger	166	pending	
-src/Purger/ORMPurgerInterface.php	ORMPurgerInterface	7	pending	
+src/Purger/ORMPurger.php	ORMPurger	166	ported	src/purger/orm_purger.rs
+src/Purger/ORMPurgerInterface.php	ORMPurgerInterface	7	ported	src/purger/mod.rs
 src/Purger/PHPCRPurger.php	PHPCRPurger	24	pending	
 src/Purger/PHPCRPurgerInterface.php	PHPCRPurgerInterface	7	pending	
-src/Purger/PurgerInterface.php	PurgerInterface	6	pending	
-src/ReferenceRepository.php	ReferenceRepository	116	pending	
-src/SharedFixtureInterface.php	SharedFixtureInterface	6	pending	
-src/Sorter/TopologicalSorter.php	TopologicalSorter	85	pending	
-src/Sorter/Vertex.php	Vertex	16	pending	
+src/Purger/PurgerInterface.php	PurgerInterface	6	ported	src/purger/mod.rs
+src/ReferenceRepository.php	ReferenceRepository	116	ported	src/reference_repository.rs
+src/SharedFixtureInterface.php	SharedFixtureInterface	6	ported	src/fixture.rs
+src/Sorter/TopologicalSorter.php	TopologicalSorter	85	ported	src/sorter/topological_sorter.rs
+src/Sorter/Vertex.php	Vertex	16	ported	src/sorter/vertex.rs
