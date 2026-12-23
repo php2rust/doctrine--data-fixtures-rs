@@ -19,6 +19,8 @@ mod dependent_fixture_test;
 mod dry_run_orm_executor_test;
 mod fixture_test;
 mod loader_test;
+#[cfg(feature = "mongodb-odm")]
+mod mongodb_purger_test;
 mod ordered_fixture_test;
 mod orm_executor_shared_fixture_test;
 mod orm_executor_test;

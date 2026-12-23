@@ -15,6 +15,8 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use php_value::{Key, Object, PhpArray, Thrown, Value};
+#[cfg(feature = "mongodb-odm")]
+use php2rust_doctrine_mongodb_odm::document_manager::{DocumentManager, document_manager_of};
 use php2rust_doctrine_orm::entity_manager_interface::{
     BoxFuture, EntityManagerInterface, entity_manager_of,
 };
@@ -75,15 +77,63 @@ impl ReferenceRepository {
     }
 
     /// The manager with a unit of work: `ObjectManager` has no
-    /// `getUnitOfWork()`, and the ORM's is the only one ported.
-    pub(crate) fn entity_manager(&self) -> Result<Arc<dyn EntityManagerInterface>, Thrown> {
-        entity_manager_of(Arc::clone(&self.manager)).ok_or_else(|| {
-            Thrown::new(
-                "Error",
-                "Call to undefined method Doctrine\\Persistence\\ObjectManager::getUnitOfWork()",
-                0,
-            )
-        })
+    /// `getUnitOfWork()`.
+    pub(crate) fn unit_of_work_manager(&self) -> Result<UnitOfWorkManager, Thrown> {
+        if let Some(em) = entity_manager_of(Arc::clone(&self.manager)) {
+            return Ok(UnitOfWorkManager::Orm(em));
+        }
+        #[cfg(feature = "mongodb-odm")]
+        if let Some(dm) = document_manager_of(Arc::clone(&self.manager)) {
+            return Ok(UnitOfWorkManager::MongoDb(dm));
+        }
+        Err(Thrown::new(
+            "Error",
+            "Call to undefined method Doctrine\\Persistence\\ObjectManager::getUnitOfWork()",
+            0,
+        ))
+    }
+}
+
+/// A manager whose unit of work the repository can ask.
+pub(crate) enum UnitOfWorkManager {
+    Orm(Arc<dyn EntityManagerInterface>),
+    #[cfg(feature = "mongodb-odm")]
+    MongoDb(Arc<DocumentManager>),
+}
+
+impl UnitOfWorkManager {
+    /// `$uow->isInIdentityMap($reference)`.
+    fn is_in_identity_map(&self, reference: &Object) -> Result<bool, Thrown> {
+        match self {
+            Self::Orm(em) => em.get_unit_of_work().is_in_identity_map(reference),
+            #[cfg(feature = "mongodb-odm")]
+            Self::MongoDb(dm) => dm.get_unit_of_work().is_in_identity_map(reference),
+        }
+    }
+
+    /// `$uow->getEntityIdentifier($reference)`, or the ODM's
+    /// `getDocumentIdentifier()`.
+    fn get_identifier(&self, reference: &Object) -> Result<Value, Thrown> {
+        match self {
+            Self::Orm(em) => Ok(Value::Array(
+                em.get_unit_of_work().get_entity_identifier(reference)?,
+            )),
+            #[cfg(feature = "mongodb-odm")]
+            Self::MongoDb(dm) => Ok(dm.get_unit_of_work().get_document_identifier(reference)),
+        }
+    }
+
+    /// `$manager->getReference($class, $identity)`.
+    pub(crate) async fn get_reference(
+        &self,
+        class: &str,
+        identity: Value,
+    ) -> Result<Option<Object>, Thrown> {
+        match self {
+            Self::Orm(em) => em.get_reference(class, identity).await,
+            #[cfg(feature = "mongodb-odm")]
+            Self::MongoDb(dm) => dm.get_reference(class, &identity).map(Some),
+        }
     }
 }
 
@@ -92,24 +142,25 @@ pub trait AbstractReferenceRepository: Send + Sync {
     /// The repository a subclass extends: the lists and the manager.
     fn repository(&self) -> &ReferenceRepository;
 
-    /// Gets the identifier of a reference.
+    /// Gets the identifier of a reference: an array of the identifier
+    /// fields, or the identifier of a managed `MongoDB` document.
     ///
     /// # Errors
     ///
     /// What the manager or its unit of work throws.
-    fn get_identifier(&self, reference: &Object) -> Result<PhpArray, Thrown> {
+    fn get_identifier(&self, reference: &Object) -> Result<Value, Thrown> {
         // In case Reference is not yet managed in UnitOfWork
         if !self.has_identifier(reference)? {
             return self
                 .get_manager()
                 .get_class_metadata(reference.class())?
-                .get_identifier_values(reference);
+                .get_identifier_values(reference)
+                .map(Value::Array);
         }
 
         self.repository()
-            .entity_manager()?
-            .get_unit_of_work()
-            .get_entity_identifier(reference)
+            .unit_of_work_manager()?
+            .get_identifier(reference)
     }
 
     /// Sets the reference entry identified by `name` and referenced to
@@ -138,7 +189,7 @@ pub trait AbstractReferenceRepository: Send + Sync {
             &mut self.repository().state().identities_by_class,
             &class,
             name,
-            Value::Array(identifier),
+            identifier,
         );
         Ok(())
     }
@@ -225,7 +276,7 @@ pub trait AbstractReferenceRepository: Send + Sync {
 
             let reference = self
                 .repository()
-                .entity_manager()?
+                .unit_of_work_manager()?
                 .get_reference(&meta.get_name(), identity)
                 .await?;
             // already in identity map
@@ -311,8 +362,7 @@ pub trait AbstractReferenceRepository: Send + Sync {
     #[doc(hidden)]
     fn has_identifier(&self, reference: &Object) -> Result<bool, Thrown> {
         self.repository()
-            .entity_manager()?
-            .get_unit_of_work()
+            .unit_of_work_manager()?
             .is_in_identity_map(reference)
     }
 }

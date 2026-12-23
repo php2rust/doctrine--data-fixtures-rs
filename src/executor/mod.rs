@@ -7,10 +7,14 @@
     reason = "the purger, the repository, the logger and the fixtures are PHP objects, shared with the caller"
 )]
 
+#[cfg(feature = "mongodb-odm")]
+mod mongodb_executor;
 mod orm_executors;
 
 use std::sync::Arc;
 
+#[cfg(feature = "mongodb-odm")]
+pub use mongodb_executor::MongoDbExecutor;
 pub use orm_executors::{DryRunOrmExecutor, MultipleTransactionOrmExecutor, OrmExecutor};
 use php_value::Thrown;
 use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
