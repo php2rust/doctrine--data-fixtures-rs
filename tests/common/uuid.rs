@@ -101,7 +101,7 @@ impl Type for UuidType {
     ) -> Result<Value, ConversionError> {
         Ok(match value {
             Value::Null => Value::Null,
-            value => Value::Object(uuid(value.to_php_string().unwrap())),
+            value => Value::Object(uuid(value.to_php_string_or_stringable().unwrap())),
         })
     }
 
@@ -112,7 +112,7 @@ impl Type for UuidType {
     ) -> Result<Value, ConversionError> {
         Ok(match value {
             Value::Null => Value::Null,
-            value => Value::String(value.to_php_string().unwrap()),
+            value => Value::String(value.to_php_string_or_stringable().unwrap()),
         })
     }
 }
