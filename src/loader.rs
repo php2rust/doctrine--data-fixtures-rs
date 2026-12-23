@@ -282,6 +282,50 @@ fn files_in(dir: &Path, files: &mut Vec<PathBuf>) -> io::Result<()> {
     Ok(())
 }
 
+/// `parent::addFixture($fixture)`, for a loader that overrides
+/// [`AbstractLoader::add_fixture`].
+///
+/// # Errors
+///
+/// Those of [`AbstractLoader::add_fixture`].
+pub fn add_fixture<L: AbstractLoader + ?Sized>(
+    loader: &mut L,
+    fixture: Arc<dyn FixtureInterface>,
+) -> Result<(), Thrown> {
+    if loader.has_fixture(&*fixture) {
+        return Ok(());
+    }
+
+    let is_ordered = fixture.as_ordered().is_some();
+    let dependencies = fixture
+        .as_dependent()
+        .map(DependentFixtureInterface::get_dependencies);
+    if is_ordered && dependencies.is_some() {
+        return Err(invalid_argument(format!(
+            "Class \"{}\" can't implement \"OrderedFixtureInterface\" and \"DependentFixtureInterface\" at the same time.",
+            fixture.class()
+        )));
+    }
+
+    let state = loader.loader_mut();
+    state.fixtures.push(fixture);
+
+    if is_ordered {
+        state.order_fixtures_by_number = true;
+    } else if let Some(dependencies) = dependencies {
+        state.order_fixtures_by_dependencies = true;
+        for class in dependencies {
+            if !class_exists(&class) {
+                continue;
+            }
+
+            let dependency = loader.create_fixture(&class)?;
+            loader.add_fixture(dependency)?;
+        }
+    }
+    Ok(())
+}
+
 /// The methods of `Loader`, which a subclass may override.
 pub trait AbstractLoader {
     /// The loader a subclass extends: its fixtures.
@@ -366,38 +410,7 @@ pub trait AbstractLoader {
     /// An `InvalidArgumentException` for a fixture that is both ordered and
     /// dependent, and what [`Self::create_fixture`] throws.
     fn add_fixture(&mut self, fixture: Arc<dyn FixtureInterface>) -> Result<(), Thrown> {
-        if self.has_fixture(&*fixture) {
-            return Ok(());
-        }
-
-        let is_ordered = fixture.as_ordered().is_some();
-        let dependencies = fixture
-            .as_dependent()
-            .map(DependentFixtureInterface::get_dependencies);
-        if is_ordered && dependencies.is_some() {
-            return Err(invalid_argument(format!(
-                "Class \"{}\" can't implement \"OrderedFixtureInterface\" and \"DependentFixtureInterface\" at the same time.",
-                fixture.class()
-            )));
-        }
-
-        let loader = self.loader_mut();
-        loader.fixtures.push(fixture);
-
-        if is_ordered {
-            loader.order_fixtures_by_number = true;
-        } else if let Some(dependencies) = dependencies {
-            loader.order_fixtures_by_dependencies = true;
-            for class in dependencies {
-                if !class_exists(&class) {
-                    continue;
-                }
-
-                let dependency = self.create_fixture(&class)?;
-                self.add_fixture(dependency)?;
-            }
-        }
-        Ok(())
+        add_fixture(self, fixture)
     }
 
     /// Returns the data fixtures to execute, in their order.
