@@ -15,6 +15,14 @@ path = "tests/main.rs"
 
 [dependencies]
 php-value = { workspace = true }
+php2rust-doctrine-dbal = { workspace = true }
+php2rust-doctrine-event-manager = { workspace = true }
+php2rust-doctrine-orm = { workspace = true }
+php2rust-doctrine-persistence = { workspace = true }
+psr-log = { workspace = true }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt"] }
 
 [lints]
 workspace = true
@@ -32,6 +40,20 @@ resolver = "3"
 # them together has one php2rust-value and php_value types match.
 [workspace.dependencies]
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", rev = "c86bbab3a5d5b0c9825f64f3cabc86f0746b44eb" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "9e9c3d51a3ded3ec573ad39039cb7ea94f27f89e" }
+php2rust-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", rev = "245bb67c4a24d7031909c7e29679bdb12f61b28c" }
+php2rust-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", rev = "2641a8dfb20fb20cf02dcd7c0a0ddb44b48c87ea" }
+psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "c57d971657cf942ac05d0a09cc379371640c5c9c" }
+
+# One compatibility-tools rev for the whole build. Cargo refuses a patch to
+# the same URL, so the patch uses the old repository name
+# compatibility-tools-rs, which GitHub redirects: it is the same repository.
+[patch."https://github.com/php2rust/compatibility-tools"]
+php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+php2rust-dom = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style
 # guide's lints (https://google.github.io/styleguide/rustguide.html) shared
