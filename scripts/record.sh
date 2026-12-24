@@ -13,17 +13,18 @@ export MSYS_NO_PATHCONV=1
 mount=$root
 command -v cygpath > /dev/null && mount=$(cygpath -m "$root")
 vendor=upstream/oracle-vendor
-if [[ ! -f $vendor/vendor/autoload.php ]]; then
+if ! cmp -s oracle/composer.json "$vendor/composer.json" || [[ ! -f $vendor/vendor/autoload.php ]]; then
     mkdir -p "$vendor"
     cp oracle/composer.json "$vendor/composer.json"
     docker run --rm -v "$mount/$vendor:/app" -w /app composer:2 \
-        install --no-interaction --no-dev --ignore-platform-reqs >&2
+        update --no-interaction --no-dev --ignore-platform-reqs >&2
 fi
 mkdir -p oracle/out
-out=tests/data/data_fixtures.json
 tmp=$(mktemp -p oracle/out)
 trap 'rm -f "$tmp"' EXIT
-docker compose -f oracle/compose.yaml run --rm -T -v "$mount/$vendor:/oracle:ro" \
-    php oracle/recorders/data_fixtures.php > "$tmp"
-python -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$tmp"
-mv "$tmp" "$out"
+for name in data_fixtures phpcr; do
+    docker compose -f oracle/compose.yaml run --rm -T -v "$mount/$vendor:/oracle:ro" \
+        php "oracle/recorders/$name.php" > "$tmp"
+    python -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$tmp"
+    cp "$tmp" "tests/data/$name.json"
+done
