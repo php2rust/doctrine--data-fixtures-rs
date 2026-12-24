@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_data_fixtures::sorter::{Vertex, VertexState};
-use php2rust_doctrine_orm::mapping::ClassMetadata;
+use php2rs_doctrine_data_fixtures::sorter::{Vertex, VertexState};
+use php2rs_doctrine_orm::mapping::ClassMetadata;
 
 #[test]
 fn testNode() {

@@ -1,6 +1,6 @@
 //! Upstream: doctrine/data-fixtures tests/Common/DataFixtures/OrderedFixtureTest.php
 
-use php2rust_doctrine_data_fixtures::{AbstractLoader, Loader};
+use php2rs_doctrine_data_fixtures::{AbstractLoader, Loader};
 
 use crate::common::fixtures::EmptyFixture;
 

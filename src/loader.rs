@@ -23,8 +23,8 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 
-use php_value::Thrown;
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_persistence::php_reflection::{
     self, ClassInfo, class_does_not_exist, class_exists, class_info, is_a, register_class,
 };
 

@@ -6,9 +6,9 @@
 
 use std::sync::Arc;
 
-use php_value::{Thrown, error_handler};
-use php2rust_doctrine_data_fixtures::exception::CIRCULAR_REFERENCE_EXCEPTION;
-use php2rust_doctrine_data_fixtures::{AbstractLoader, FixtureInterface, Loader};
+use php2rs_compatibility_tools::value::{Thrown, error_handler};
+use php2rs_doctrine_data_fixtures::exception::CIRCULAR_REFERENCE_EXCEPTION;
+use php2rs_doctrine_data_fixtures::{AbstractLoader, FixtureInterface, Loader};
 
 use crate::common::assert_thrown;
 use crate::common::fixtures::EmptyFixture;

@@ -13,26 +13,26 @@ use std::pin::pin;
 use std::sync::{Arc, Once};
 use std::task::{Context, Poll, Waker};
 
-use php_value::{Object, PhpArray, Thrown, Value};
-use php2rust_doctrine_data_fixtures::executor::{AbstractExecutor as _, MongoDbExecutor};
-use php2rust_doctrine_data_fixtures::purger::{
+use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_data_fixtures::executor::{AbstractExecutor as _, MongoDbExecutor};
+use php2rs_doctrine_data_fixtures::purger::{
     MongoDbPurgeMode, MongoDbPurger, PurgerInterface as _,
 };
-use php2rust_doctrine_data_fixtures::{
+use php2rs_doctrine_data_fixtures::{
     AbstractFixture, AbstractReferenceRepository as _, FixtureInterface, ReferenceRepository,
     SharedFixtureInterface,
+};
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
+use php2rs_doctrine_persistence::mapping::driver::ClassNames;
+use php2rs_doctrine_persistence::php_reflection::{
+    ClassInfo, PropertyInfo, ReflectionClass, read_property, write_property,
 };
 use php2rust_doctrine_mongodb_odm::mapping::attribute_driver::AttributeDriver;
 use php2rust_doctrine_mongodb_odm::mapping::attributes::{
     ClassAttributes, Document, Field, Id, Index, register_attributes,
 };
 use php2rust_doctrine_mongodb_odm::{Configuration, DocumentManager, object};
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
-use php2rust_doctrine_persistence::mapping::driver::ClassNames;
-use php2rust_doctrine_persistence::php_reflection::{
-    ClassInfo, PropertyInfo, ReflectionClass, read_property, write_property,
-};
 use php2rust_mongodb::{Client, Collection};
 
 const TEST_DOCUMENT_ROLE: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestDocument\\Role";

@@ -2,13 +2,13 @@
 
 use std::sync::Arc;
 
-use php_value::{Key, Object, PhpArray, Thrown, Value};
-use php2rust_doctrine_data_fixtures::event::listener::OrmReferenceListener;
-use php2rust_doctrine_data_fixtures::{
+use php2rs_compatibility_tools::value::{Key, Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_data_fixtures::event::listener::OrmReferenceListener;
+use php2rs_doctrine_data_fixtures::{
     AbstractReferenceRepository, FixtureInterface, ReferenceRepository,
 };
-use php2rust_doctrine_orm::entity_manager_interface::{entity_manager_of, object_manager_of};
-use php2rust_doctrine_persistence::ObjectManager;
+use php2rs_doctrine_orm::entity_manager_interface::{entity_manager_of, object_manager_of};
+use php2rs_doctrine_persistence::ObjectManager;
 
 use crate::common::entities::{ROLE, new_user, role, role_named};
 use crate::common::fixtures::RoleFixture;

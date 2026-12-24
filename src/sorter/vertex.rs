@@ -8,7 +8,7 @@
 )]
 use std::sync::Arc;
 
-use php2rust_doctrine_orm::mapping::ClassMetadata;
+use php2rs_doctrine_orm::mapping::ClassMetadata;
 
 /// `Vertex::$state`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

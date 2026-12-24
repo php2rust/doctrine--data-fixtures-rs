@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_data_fixtures::purger::{OrmPurger, PurgerInterface};
-use php2rust_doctrine_dbal::SchemaAssetsFilter;
-use php2rust_doctrine_orm::tools::SchemaTool;
+use php2rs_doctrine_data_fixtures::purger::{OrmPurger, PurgerInterface};
+use php2rs_doctrine_dbal::SchemaAssetsFilter;
+use php2rs_doctrine_orm::tools::SchemaTool;
 
 use crate::common::entities::{EXCLUDED, INCLUDED};
 use crate::common::{Em, create_schema, new_object, set, sqlite_entity_manager_for};

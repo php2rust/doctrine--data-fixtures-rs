@@ -1,6 +1,6 @@
 //! Upstream: doctrine/data-fixtures tests/Common/DataFixtures/Purger/ORMPurgerTest.php
 
-use php2rust_doctrine_data_fixtures::purger::OrmPurger;
+use php2rs_doctrine_data_fixtures::purger::OrmPurger;
 
 use crate::common::entities::{GROUP, GROUP_WITH_SCHEMA, QUOTED, USER, USER_WITH_SCHEMA};
 use crate::common::sqlite_entity_manager;

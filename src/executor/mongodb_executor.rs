@@ -4,11 +4,11 @@
 
 use std::sync::Arc;
 
-use php_value::Thrown;
-use php2rust_doctrine_event_manager::{EventListener, EventSubscriber};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_event_manager::{EventListener, EventSubscriber};
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
 use php2rust_doctrine_mongodb_odm::DocumentManager;
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
 
 use super::{AbstractExecutor, ExecutorState};
 use crate::event::listener::MongoDbReferenceListener;

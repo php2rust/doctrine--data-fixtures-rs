@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_data_fixtures::{AbstractLoader, Loader};
+use php2rs_doctrine_data_fixtures::{AbstractLoader, Loader};
 
 use crate::common::fixtures::{EmptyFixture, MY_FIXTURE_1, NOT_A_FIXTURE, directory, register};
 use crate::common::mocks::MockFixture;

@@ -5,19 +5,19 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use php_value::{Object, PhpArray, Thrown, Value};
-use php2rust_doctrine_data_fixtures::purger::{OrmPurgerInterface, PurgerInterface};
-use php2rust_doctrine_data_fixtures::{
+use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_data_fixtures::purger::{OrmPurgerInterface, PurgerInterface};
+use php2rs_doctrine_data_fixtures::{
     AbstractReferenceRepository, FixtureInterface, ReferenceRepository, SharedFixtureInterface,
 };
-use php2rust_doctrine_event_manager::{EventManager, EventManagerInterface};
-use php2rust_doctrine_orm::decorator::EntityManagerDecorator;
-use php2rust_doctrine_orm::entity_manager_interface::{
+use php2rs_doctrine_event_manager::{EventManager, EventManagerInterface};
+use php2rs_doctrine_orm::decorator::EntityManagerDecorator;
+use php2rs_doctrine_orm::entity_manager_interface::{
     BoxFuture, EntityManagerInterface, TransactionFunc, TransactionValue, entity_manager_of,
 };
-use php2rust_doctrine_persistence::mapping::{ClassMetadata, ClassMetadataFactory};
-use php2rust_doctrine_persistence::php_reflection::ReflectionClass;
-use php2rust_doctrine_persistence::{ObjectManager, ObjectRepository};
+use php2rs_doctrine_persistence::mapping::{ClassMetadata, ClassMetadataFactory};
+use php2rs_doctrine_persistence::php_reflection::ReflectionClass;
+use php2rs_doctrine_persistence::{ObjectManager, ObjectRepository};
 
 use super::{Em, same};
 

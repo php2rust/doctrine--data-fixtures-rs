@@ -3,10 +3,10 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use php_value::Thrown;
-use php2rust_doctrine_data_fixtures::FixtureInterface;
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_data_fixtures::FixtureInterface;
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
 
 use crate::common::mocks::StubObjectManager;
 

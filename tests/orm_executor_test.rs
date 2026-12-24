@@ -2,11 +2,11 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_data_fixtures::FixtureInterface;
-use php2rust_doctrine_data_fixtures::executor::{
+use php2rs_doctrine_data_fixtures::FixtureInterface;
+use php2rs_doctrine_data_fixtures::executor::{
     AbstractExecutor, MultipleTransactionOrmExecutor, OrmExecutor,
 };
-use php2rust_doctrine_orm::decorator::Decorated;
+use php2rs_doctrine_orm::decorator::Decorated;
 
 use crate::common::mocks::{MockEntityManager, MockFixture, MockPurger};
 use crate::common::sqlite_entity_manager;

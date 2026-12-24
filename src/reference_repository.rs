@@ -14,15 +14,15 @@
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use php_value::{Key, Object, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_orm::entity_manager_interface::{
+    BoxFuture, EntityManagerInterface, entity_manager_of,
+};
+use php2rs_doctrine_persistence::ObjectManager;
 #[cfg(feature = "phpcr-odm")]
 use php2rs_doctrine_phpcr_odm::DocumentManagerInterface as PhpcrDocumentManagerInterface;
 #[cfg(feature = "mongodb-odm")]
 use php2rust_doctrine_mongodb_odm::document_manager::{DocumentManager, document_manager_of};
-use php2rust_doctrine_orm::entity_manager_interface::{
-    BoxFuture, EntityManagerInterface, entity_manager_of,
-};
-use php2rust_doctrine_persistence::ObjectManager;
 
 /// The two lists, by class name and then by reference name.
 #[derive(Default)]

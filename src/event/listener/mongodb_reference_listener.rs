@@ -9,8 +9,8 @@ use std::any::Any;
 )]
 use std::sync::Arc;
 
-use php_value::Thrown;
-use php2rust_doctrine_event_manager::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_event_manager::{
     EventArgs, EventListener, EventSubscriber, ListenerError, undefined_method,
 };
 use php2rust_doctrine_mongodb_odm::event::LifecycleEventArgs;

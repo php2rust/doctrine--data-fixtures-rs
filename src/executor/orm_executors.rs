@@ -10,9 +10,9 @@
 
 use std::sync::Arc;
 
-use php_value::Thrown;
-use php2rust_doctrine_event_manager::{EventListener, EventSubscriber};
-use php2rust_doctrine_orm::entity_manager_interface::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_event_manager::{EventListener, EventSubscriber};
+use php2rs_doctrine_orm::entity_manager_interface::{
     BoxFuture, EntityManagerInterface, object_manager_of,
 };
 

@@ -1,10 +1,17 @@
 [package]
-name = "php2rust-doctrine-data-fixtures"
-version = "0.1.0"
+name = "php2rs-doctrine-data-fixtures"
+# This crate's own version, then the version of doctrine/data-fixtures it ports.
+version = "0.1.0+2.2.1"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of doctrine/data-fixtures"
+description = "Port of doctrine/data-fixtures to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/doctrine--data-fixtures-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "doctrine", "data-fixtures"]
+include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
 autotests = false
@@ -20,14 +27,14 @@ mongodb-odm = ["dep:php2rust-doctrine-mongodb-odm"]
 phpcr-odm = ["dep:php2rs-doctrine-phpcr-odm", "dep:php2rs-phpcr-phpcr-utils"]
 
 [dependencies]
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 php2rs-doctrine-phpcr-odm = { workspace = true, optional = true }
 php2rs-phpcr-phpcr-utils = { workspace = true, optional = true }
-php2rust-doctrine-dbal = { workspace = true }
-php2rust-doctrine-event-manager = { workspace = true }
+php2rs-doctrine-dbal = { workspace = true }
+php2rs-doctrine-event-manager = { workspace = true }
 php2rust-doctrine-mongodb-odm = { workspace = true, optional = true }
-php2rust-doctrine-orm = { workspace = true }
-php2rust-doctrine-persistence = { workspace = true }
+php2rs-doctrine-orm = { workspace = true }
+php2rs-doctrine-persistence = { workspace = true }
 psr-log = { workspace = true }
 
 [dev-dependencies]
@@ -43,6 +50,8 @@ workspace = true
 # The package above is the whole workspace, laid out as upstream lays out
 # its repository (src/, tests/).
 [workspace]
+# The old name of this crate, forwarding to it.
+members = ["old-name"]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
@@ -52,20 +61,20 @@ resolver = "3"
 # source with a local path in an uncommitted .cargo/config.toml (see
 # README.md).
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 php2rs-doctrine-phpcr-odm = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--phpcr-odm-rs", branch = "main" }
 php2rs-phpcr-phpcr-utils = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-utils-rs", branch = "main" }
 # The content repository of the PHPCR tests: Jackalope on SQLite.
 php2rs-jackalope-jackalope-doctrine-dbal = { version = "0.1.0", git = "https://github.com/php2rust/jackalope--jackalope-doctrine-dbal-rs", branch = "main" }
 php2rs-phpcr-phpcr = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-rs", branch = "main" }
-php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main" }
-php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
+php2rs-doctrine-dbal = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main" }
+php2rs-doctrine-event-manager = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
 php2rust-doctrine-mongodb-odm = { git = "https://github.com/php2rust/doctrine--mongodb-odm-rs", branch = "main" }
 # mongodb/mongodb, for the tests.
 php2rust-mongodb = { git = "https://github.com/php2rust/mongodb--mongo-php-library-rs", branch = "main" }
-php2rust-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main" }
-php2rust-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
+php2rs-doctrine-orm = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main" }
+php2rs-doctrine-persistence = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
+psr-log = { package = "php2rs-php-fig-log", version = "0.1.0", git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style

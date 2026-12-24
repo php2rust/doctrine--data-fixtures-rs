@@ -4,19 +4,19 @@
 
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 
-use php_value::{Thrown, Value};
-use php2rust_doctrine_data_fixtures::loader::{FIXTURE_INTERFACE, register_fixture};
-use php2rust_doctrine_data_fixtures::purger::{OrmPurger, PurgeMode};
-use php2rust_doctrine_data_fixtures::sorter::TopologicalSorter;
-use php2rust_doctrine_data_fixtures::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_doctrine_data_fixtures::loader::{FIXTURE_INTERFACE, register_fixture};
+use php2rs_doctrine_data_fixtures::purger::{OrmPurger, PurgeMode};
+use php2rs_doctrine_data_fixtures::sorter::TopologicalSorter;
+use php2rs_doctrine_data_fixtures::{
     AbstractLoader as _, AbstractReferenceRepository as _, DependentFixtureInterface,
     FixtureInterface, Loader, OrderedFixtureInterface, ProxyReferenceRepository,
     ReferenceRepository,
 };
-use php2rust_doctrine_orm::entity_manager_interface::{BoxFuture, object_manager_of};
-use php2rust_doctrine_orm::mapping::ClassMetadata;
-use php2rust_doctrine_persistence::ObjectManager;
-use php2rust_doctrine_persistence::php_reflection::ClassInfo;
+use php2rs_doctrine_orm::entity_manager_interface::{BoxFuture, object_manager_of};
+use php2rs_doctrine_orm::mapping::ClassMetadata;
+use php2rs_doctrine_persistence::ObjectManager;
+use php2rs_doctrine_persistence::php_reflection::ClassInfo;
 use serde_json::{Value as Json, json};
 
 use crate::common::entities::{EXCLUDED, INCLUDED, ROLE, TEST_ENTITIES, USER, role_named};

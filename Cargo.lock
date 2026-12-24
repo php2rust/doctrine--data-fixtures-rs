@@ -50,6 +50,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
 dependencies = [
  "cfg-if",
+ "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -2045,6 +2046,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-doctrine-data-fixtures"
+version = "0.1.0+2.2.1"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-dbal",
+ "php2rs-doctrine-event-manager",
+ "php2rs-doctrine-orm",
+ "php2rs-doctrine-persistence",
+ "php2rs-doctrine-phpcr-odm",
+ "php2rs-jackalope-jackalope-doctrine-dbal",
+ "php2rs-php-fig-log",
+ "php2rs-phpcr-phpcr",
+ "php2rs-phpcr-phpcr-utils",
+ "php2rust-doctrine-mongodb-odm",
+ "php2rust-mongodb",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "php2rs-doctrine-dbal"
+version = "0.1.0+4.6.0"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#03f828103add3c58c9f1f28e8e2321281a75d91e"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-deprecations",
+ "php2rs-php-fig-log",
+ "rusqlite",
+ "sha1",
+ "sha2",
+ "symfony-service-contracts",
+]
+
+[[package]]
 name = "php2rs-doctrine-deprecations"
 version = "0.1.0+1.1.6"
 source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
@@ -2074,6 +2109,23 @@ version = "0.1.0+3.0.3"
 source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#b91d351dd2b8343bcc6fd86e55861a6e0666d1c7"
 dependencies = [
  "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-doctrine-orm"
+version = "0.1.0+3.7.5"
+source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#e22bf572fbf8a8b5ab2cecbfa9d8b16430f3a3cf"
+dependencies = [
+ "md-5",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-collections",
+ "php2rs-doctrine-dbal",
+ "php2rs-doctrine-deprecations",
+ "php2rs-doctrine-event-manager",
+ "php2rs-doctrine-inflector",
+ "php2rs-doctrine-lexer",
+ "php2rs-doctrine-persistence",
+ "sha1",
 ]
 
 [[package]]
@@ -2188,43 +2240,15 @@ dependencies = [
 name = "php2rust-doctrine-data-fixtures"
 version = "0.1.0"
 dependencies = [
- "php2rs-doctrine-phpcr-odm",
- "php2rs-jackalope-jackalope-doctrine-dbal",
- "php2rs-phpcr-phpcr",
- "php2rs-phpcr-phpcr-utils",
- "php2rust-doctrine-dbal",
- "php2rust-doctrine-event-manager",
- "php2rust-doctrine-mongodb-odm",
- "php2rust-doctrine-orm",
- "php2rust-doctrine-persistence",
- "php2rust-mongodb",
- "php2rust-value",
- "psr-log",
- "serde_json",
- "tokio",
+ "php2rs-doctrine-data-fixtures",
 ]
 
 [[package]]
 name = "php2rust-doctrine-dbal"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#202b420f28ae3b439eb5384438acc4f8f7629324"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#03f828103add3c58c9f1f28e8e2321281a75d91e"
 dependencies = [
- "php2rust-doctrine-deprecations",
- "php2rust-regex",
- "php2rust-value",
- "psr-log",
- "rusqlite",
- "sha1",
- "sha2",
- "symfony-service-contracts",
-]
-
-[[package]]
-name = "php2rust-doctrine-deprecations"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
-dependencies = [
- "php2rs-doctrine-deprecations",
+ "php2rs-doctrine-dbal",
 ]
 
 [[package]]
@@ -2233,14 +2257,6 @@ version = "0.1.0"
 source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#dc2d956e6d1a8e4a9c0e199a897fcf6df93ed88c"
 dependencies = [
  "php2rs-doctrine-event-manager",
-]
-
-[[package]]
-name = "php2rust-doctrine-inflector"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--inflector-rs?branch=main#0d8f32c13e60418094133008670c4d3b07de5d8a"
-dependencies = [
- "php2rs-doctrine-inflector",
 ]
 
 [[package]]
@@ -2265,37 +2281,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "php2rust-doctrine-orm"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#a4a4472b3ec32ed43e70968a69bf0e9b9280fd70"
-dependencies = [
- "md-5",
- "php2rust-doctrine-collections",
- "php2rust-doctrine-dbal",
- "php2rust-doctrine-deprecations",
- "php2rust-doctrine-event-manager",
- "php2rust-doctrine-inflector",
- "php2rust-doctrine-lexer",
- "php2rust-doctrine-persistence",
- "php2rust-dom",
- "php2rust-value",
- "sha1",
-]
-
-[[package]]
 name = "php2rust-doctrine-persistence"
 version = "0.1.0"
 source = "git+https://github.com/php2rust/doctrine--persistence-rs?branch=main#35b3ad95519612096821521bf2935df507934fc8"
 dependencies = [
  "php2rs-doctrine-persistence",
-]
-
-[[package]]
-name = "php2rust-dom"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
-dependencies = [
- "php2rs-compatibility-tools",
 ]
 
 [[package]]

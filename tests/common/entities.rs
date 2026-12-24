@@ -8,12 +8,12 @@
 
 use std::sync::Once;
 
-use php_value::{Object, PhpArray, Value};
-use php2rust_doctrine_orm::collection_object::ArrayCollectionObject;
-use php2rust_doctrine_orm::mapping::attributes::{
+use php2rs_compatibility_tools::value::{Object, PhpArray, Value};
+use php2rs_doctrine_orm::collection_object::ArrayCollectionObject;
+use php2rs_doctrine_orm::mapping::attributes::{
     self as attr, ClassAttributes, JoinColumnProperties, MappingAttribute,
 };
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_doctrine_persistence::php_reflection::{
     ClassInfo, PropertyInfo, Visibility, register_class,
 };
 

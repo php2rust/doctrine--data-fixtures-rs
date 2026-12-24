@@ -9,12 +9,12 @@ use std::any::Any;
 )]
 use std::sync::Arc;
 
-use php_value::{Thrown, Value};
-use php2rust_doctrine_event_manager::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_doctrine_event_manager::{
     EventArgs, EventListener, EventSubscriber, ListenerError, undefined_method,
 };
-use php2rust_doctrine_orm::event::LifecycleEventArgs;
-use php2rust_doctrine_orm::events;
+use php2rs_doctrine_orm::event::LifecycleEventArgs;
+use php2rs_doctrine_orm::events;
 
 use crate::reference_repository::AbstractReferenceRepository;
 
