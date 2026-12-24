@@ -1834,6 +1834,7 @@ dependencies = [
  "php2rust-mongodb",
  "php2rust-value",
  "psr-log",
+ "serde_json",
  "tokio",
 ]
 

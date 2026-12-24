@@ -39,26 +39,10 @@ docker run -d --rm -p 127.0.0.1:27017:27017 mongo:7.0
 DOCTRINE_MONGODB_SERVER=mongodb://127.0.0.1:27017 cargo test --features mongodb-odm mongodb
 ```
 
-Differences:
+`tests/data_fixtures_vectors.rs` compares the port with PHP 8.4.27: 600 random
+sets of fixtures in the `Loader`, 400 random graphs in the `TopologicalSorter`,
+the SQL of `ORMPurger` and `ProxyReferenceRepository::serialize()`
+(`scripts/record.sh`).
 
-- The crate depends on the ORM port. In PHP the ORM is optional, but
-  `ReferenceRepository` needs an object manager with a unit of work: the
-  ORM's, or the MongoDB ODM's with the `mongodb-odm` feature. Another
-  manager gives PHP's error for the undefined method `getUnitOfWork()`.
-- The MongoDB ODM port is synchronous, and its driver refuses to block
-  inside a Tokio runtime. The futures of `MongoDbExecutor` and
-  `MongoDbPurger` finish on the first poll; run them outside a runtime.
-- What reaches the database is `async`: `load()` of a fixture, `purge()`,
-  `execute()`, `getReference()`. In a fixture, the methods of
-  `ObjectManager` finish at once, which only synchronous drivers (SQLite)
-  can do; with another driver, take the entity manager with
-  `entity_manager_of()` of the ORM port and await its methods.
-- PHP asks a fixture `instanceof`; here it answers with `as_ordered()`,
-  `as_dependent()` and `as_shared()`. An `AbstractFixture` is a field, not a
-  parent class.
-- `Loader` does not include files. `loader::register_fixture()` declares a
-  fixture class with its file and its constructor.
-- `getFixtures()` returns a list. PHP's keys are the class names when no
-  fixture is ordered or dependent.
-- `unserialize()` makes only the identifier classes given to
-  `with_identity_classes()`.
+The differences from PHP, with their reasons and tests, are in
+[differences.md](differences.md).
