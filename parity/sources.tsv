@@ -8,6 +8,7 @@ src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/ORMExecutorCom
 src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/ORMExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/MultipleTransactionORMExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/executor/orm_executors.rs	doctrine/data-fixtures	src/Executor/DryRunORMExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/executor/phpcr_executor.rs	doctrine/data-fixtures	src/Executor/PHPCRExecutor.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/fixture.rs	doctrine/data-fixtures	src/FixtureInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/fixture.rs	doctrine/data-fixtures	src/OrderedFixtureInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/fixture.rs	doctrine/data-fixtures	src/DependentFixtureInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
@@ -21,6 +22,8 @@ src/purger/mongodb_purger.rs	doctrine/data-fixtures	src/Purger/MongoDBPurger.php
 src/purger/mongodb_purger.rs	doctrine/data-fixtures	src/Purger/MongoDBPurgeMode.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/purger/mongodb_purger.rs	doctrine/data-fixtures	src/Purger/MongoDBPurgerInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/purger/orm_purger.rs	doctrine/data-fixtures	src/Purger/ORMPurger.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/purger/phpcr_purger.rs	doctrine/data-fixtures	src/Purger/PHPCRPurger.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+src/purger/phpcr_purger.rs	doctrine/data-fixtures	src/Purger/PHPCRPurgerInterface.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/reference_repository.rs	doctrine/data-fixtures	src/ReferenceRepository.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/sorter/topological_sorter.rs	doctrine/data-fixtures	src/Sorter/TopologicalSorter.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 src/sorter/vertex.rs	doctrine/data-fixtures	src/Sorter/Vertex.php	bf7ac3a050b54b261cedfb3d0a44733819062275
@@ -54,6 +57,8 @@ tests/orm_executor_shared_fixture_test.rs	doctrine/data-fixtures	tests/Common/Da
 tests/orm_executor_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Executor/ORMExecutorTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/orm_purger_exclude_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Purger/ORMPurgerExcludeTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/orm_purger_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Purger/ORMPurgerTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+tests/phpcr_executor_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
+tests/phpcr_executor_test.rs	doctrine/data-fixtures	tests/Mock/PHPCRDocumentManager.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/proxy_reference_repository_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/ProxyReferenceRepositoryTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/reference_repository_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/ReferenceRepositoryTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275
 tests/topological_sorter_test.rs	doctrine/data-fixtures	tests/Common/DataFixtures/Sorter/TopologicalSorterTest.php	bf7ac3a050b54b261cedfb3d0a44733819062275

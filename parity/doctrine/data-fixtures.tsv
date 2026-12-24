@@ -22,11 +22,11 @@ tests/Common/DataFixtures/Executor/ORMExecutorTest.php	ORMExecutorTest::testExec
 tests/Common/DataFixtures/Executor/ORMExecutorTest.php	ORMExecutorTest::testExecuteTransaction	ported	tests/orm_executor_test.rs::testExecuteTransaction
 tests/Common/DataFixtures/Executor/ORMExecutorTest.php	ORMExecutorTest::testExecuteWithNoPurge	ported	tests/orm_executor_test.rs::testExecuteWithNoPurge
 tests/Common/DataFixtures/Executor/ORMExecutorTest.php	ORMExecutorTest::testExecuteWithPurge	ported	tests/orm_executor_test.rs::testExecuteWithPurge
-tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteFixtureWithPurge	pending	
-tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteFixtureWithoutPurge	pending	
-tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteMultipleFixturesWithNoPurge	pending	
-tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteSingleFixtureWithNoPurge	pending	
-tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testFailedTransactionalStopsPurgingAndFixtureLoading	pending	
+tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteFixtureWithPurge	ported	tests/phpcr_executor_test.rs::testExecuteFixtureWithPurge
+tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteFixtureWithoutPurge	ported	tests/phpcr_executor_test.rs::testExecuteFixtureWithoutPurge
+tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteMultipleFixturesWithNoPurge	ported	tests/phpcr_executor_test.rs::testExecuteMultipleFixturesWithNoPurge
+tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteSingleFixtureWithNoPurge	ported	tests/phpcr_executor_test.rs::testExecuteSingleFixtureWithNoPurge
+tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testFailedTransactionalStopsPurgingAndFixtureLoading	ported	tests/phpcr_executor_test.rs::testFailedTransactionalStopsPurgingAndFixtureLoading
 tests/Common/DataFixtures/FixtureTest.php	FixtureTest::testFixtureInterface	ported	tests/fixture_test.rs::testFixtureInterface
 tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testGetFixture	ported	tests/loader_test.rs::testGetFixture
 tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testLoadFromDirectory	ported	tests/loader_test.rs::testLoadFromDirectory
