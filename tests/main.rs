@@ -15,6 +15,7 @@
 mod common;
 
 mod abstract_executor_test;
+mod data_fixtures_vectors;
 mod dependent_fixture_test;
 mod dry_run_orm_executor_test;
 mod fixture_test;

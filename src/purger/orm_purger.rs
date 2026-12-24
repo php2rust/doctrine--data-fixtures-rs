@@ -123,7 +123,9 @@ impl OrmPurger {
         })
     }
 
-    fn get_purge_statements(
+    /// `getPurgeStatements()` (private upstream).
+    #[doc(hidden)]
+    pub fn get_purge_statements(
         &self,
         em: &Arc<dyn EntityManagerInterface>,
     ) -> Result<Vec<String>, Thrown> {

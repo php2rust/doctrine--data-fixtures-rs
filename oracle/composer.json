@@ -1,0 +1,13 @@
+{
+    "description": "The packages the data-fixtures recorder runs with; scripts/record.sh installs them in upstream/oracle-vendor.",
+    "require": {
+        "doctrine/data-fixtures": "2.2.1",
+        "doctrine/orm": "3.7.5",
+        "doctrine/dbal": "4.6.0",
+        "symfony/cache": "8.1.*"
+    },
+    "config": {
+        "platform": {"php": "8.4.27"},
+        "allow-plugins": false
+    }
+}
