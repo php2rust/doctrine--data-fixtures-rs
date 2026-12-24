@@ -87,7 +87,7 @@ impl ProxyReferenceRepository {
                 let name = String::from_utf8_lossy(&name.bytes()).into_owned();
                 let reference = self
                     .repository
-                    .entity_manager()?
+                    .unit_of_work_manager()?
                     .get_reference(&class, identity.clone())
                     .await?
                     .ok_or_else(|| {

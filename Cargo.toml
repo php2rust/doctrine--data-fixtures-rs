@@ -13,15 +13,21 @@ autotests = false
 name = "integration"
 path = "tests/main.rs"
 
+[features]
+# The MongoDB classes, as the package needs doctrine/mongodb-odm for them.
+mongodb-odm = ["dep:php2rust-doctrine-mongodb-odm"]
+
 [dependencies]
 php-value = { workspace = true }
 php2rust-doctrine-dbal = { workspace = true }
 php2rust-doctrine-event-manager = { workspace = true }
+php2rust-doctrine-mongodb-odm = { workspace = true, optional = true }
 php2rust-doctrine-orm = { workspace = true }
 php2rust-doctrine-persistence = { workspace = true }
 psr-log = { workspace = true }
 
 [dev-dependencies]
+php2rust-mongodb = { workspace = true }
 tokio = { version = "1.54.1", features = ["macros", "rt"] }
 
 [lints]
@@ -42,6 +48,9 @@ resolver = "3"
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main" }
 php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
+php2rust-doctrine-mongodb-odm = { git = "https://github.com/php2rust/doctrine--mongodb-odm-rs", branch = "main" }
+# mongodb/mongodb, for the tests.
+php2rust-mongodb = { git = "https://github.com/php2rust/mongodb--mongo-php-library-rs", branch = "main" }
 php2rust-doctrine-orm = { git = "https://github.com/php2rust/doctrine--orm-rs", branch = "main" }
 php2rust-doctrine-persistence = { git = "https://github.com/php2rust/doctrine--persistence-rs", branch = "main" }
 psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
