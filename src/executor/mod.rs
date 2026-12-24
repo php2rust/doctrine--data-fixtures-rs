@@ -18,9 +18,9 @@ use std::sync::Arc;
 #[cfg(feature = "mongodb-odm")]
 pub use mongodb_executor::MongoDbExecutor;
 pub use orm_executors::{DryRunOrmExecutor, MultipleTransactionOrmExecutor, OrmExecutor};
-use php_value::Thrown;
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
 #[cfg(feature = "phpcr-odm")]
 pub use phpcr_executor::{PhpcrExecutor, TransactionalFunc, TransactionalInterface};
 use psr_log::{Context, LoggerInterface};

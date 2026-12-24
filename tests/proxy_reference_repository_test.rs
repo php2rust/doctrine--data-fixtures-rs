@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use php_value::Value;
-use php2rust_doctrine_data_fixtures::{AbstractReferenceRepository, ProxyReferenceRepository};
-use php2rust_doctrine_orm::entity_manager_interface::object_manager_of;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_doctrine_data_fixtures::{AbstractReferenceRepository, ProxyReferenceRepository};
+use php2rs_doctrine_orm::entity_manager_interface::object_manager_of;
 
 use crate::common::entities::{LINK, ROLE};
 use crate::common::uuid::{UUID, classes, uuid};

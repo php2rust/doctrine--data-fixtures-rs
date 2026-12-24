@@ -13,10 +13,10 @@
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
 use php2rs_doctrine_phpcr_odm::DocumentManagerInterface;
 use php2rs_phpcr_phpcr_utils::NodeHelper;
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
 
 use super::PurgerInterface;
 

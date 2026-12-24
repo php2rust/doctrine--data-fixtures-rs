@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_data_fixtures::exception::CIRCULAR_REFERENCE_EXCEPTION;
-use php2rust_doctrine_data_fixtures::sorter::TopologicalSorter;
-use php2rust_doctrine_orm::mapping::ClassMetadata;
+use php2rs_doctrine_data_fixtures::exception::CIRCULAR_REFERENCE_EXCEPTION;
+use php2rs_doctrine_data_fixtures::sorter::TopologicalSorter;
+use php2rs_doctrine_orm::mapping::ClassMetadata;
 
 use crate::common::assert_thrown;
 

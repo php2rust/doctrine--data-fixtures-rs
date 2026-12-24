@@ -9,14 +9,14 @@
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use php_value::{PhpArray, Thrown};
-use php2rust_doctrine_dbal::ParameterTypes;
-use php2rust_doctrine_dbal::platforms::AbstractPlatform;
-use php2rust_doctrine_dbal::schema::Identifier;
-use php2rust_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
-use php2rust_doctrine_orm::exception::from_dbal;
-use php2rust_doctrine_orm::mapping::ClassMetadata;
-use php2rust_doctrine_persistence::mapping::AbstractClassMetadataFactory;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown};
+use php2rs_doctrine_dbal::ParameterTypes;
+use php2rs_doctrine_dbal::platforms::AbstractPlatform;
+use php2rs_doctrine_dbal::schema::Identifier;
+use php2rs_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
+use php2rs_doctrine_orm::exception::from_dbal;
+use php2rs_doctrine_orm::mapping::ClassMetadata;
+use php2rs_doctrine_persistence::mapping::AbstractClassMetadataFactory;
 
 use super::{OrmPurgerInterface, PurgerInterface};
 use crate::sorter::TopologicalSorter;

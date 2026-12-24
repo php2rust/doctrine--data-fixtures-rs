@@ -1,0 +1,17 @@
+[package]
+name = "php2rust-doctrine-data-fixtures"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-doctrine-data-fixtures; use that crate instead"
+
+[features]
+mongodb-odm = ["php2rs-doctrine-data-fixtures/mongodb-odm"]
+phpcr-odm = ["php2rs-doctrine-data-fixtures/phpcr-odm"]
+
+[dependencies]
+php2rs-doctrine-data-fixtures = { path = "..", default-features = false }
+
+[lints]
+workspace = true

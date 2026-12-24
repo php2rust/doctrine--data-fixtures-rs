@@ -10,17 +10,17 @@ pub mod uuid;
 
 use std::sync::Arc;
 
-use php_value::{Object, PhpArray, Thrown, Value};
-use php2rust_doctrine_dbal::{DriverManager, ParameterTypes};
-use php2rust_doctrine_orm::collection_object::downcast;
-use php2rust_doctrine_orm::configuration::Configuration;
-use php2rust_doctrine_orm::entity_manager::EntityManager;
-use php2rust_doctrine_orm::entity_manager_interface::EntityManagerInterface;
-use php2rust_doctrine_orm::mapping::driver::AttributeDriver;
-use php2rust_doctrine_orm::mapping::driver::attribute_driver::Paths;
-use php2rust_doctrine_orm::object::EntityObject;
-use php2rust_doctrine_orm::tools::SchemaTool;
-use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::{DriverManager, ParameterTypes};
+use php2rs_doctrine_orm::collection_object::downcast;
+use php2rs_doctrine_orm::configuration::Configuration;
+use php2rs_doctrine_orm::entity_manager::EntityManager;
+use php2rs_doctrine_orm::entity_manager_interface::EntityManagerInterface;
+use php2rs_doctrine_orm::mapping::driver::AttributeDriver;
+use php2rs_doctrine_orm::mapping::driver::attribute_driver::Paths;
+use php2rs_doctrine_orm::object::EntityObject;
+use php2rs_doctrine_orm::tools::SchemaTool;
+use php2rs_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
 
 pub type Em = Arc<dyn EntityManagerInterface>;
 

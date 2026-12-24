@@ -2,11 +2,11 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_value::Thrown;
-use php2rust_doctrine_data_fixtures::FixtureInterface;
-use php2rust_doctrine_data_fixtures::executor::{AbstractExecutor, ExecutorState};
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_data_fixtures::FixtureInterface;
+use php2rs_doctrine_data_fixtures::executor::{AbstractExecutor, ExecutorState};
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
 use psr_log::{Context, LogLevel, LoggerInterface};
 
 use crate::common::fixtures::EmptyFixture;

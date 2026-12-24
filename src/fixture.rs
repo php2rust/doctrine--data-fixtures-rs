@@ -14,9 +14,9 @@
 use std::any::type_name;
 use std::sync::{Arc, PoisonError, RwLock};
 
-use php_value::{Object, Thrown};
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
+use php2rs_compatibility_tools::value::{Object, Thrown};
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
 
 use crate::reference_repository::AbstractReferenceRepository;
 

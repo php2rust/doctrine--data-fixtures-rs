@@ -19,7 +19,7 @@ This repository ports doctrine/data-fixtures to Rust, behaviour for behaviour. I
 
 - No PHP source code (php-src) in this repository. the Doctrine packages' source
   and tests (MIT) are the specification. PHP's own behaviour belongs in
-  php2rust-compatibility-tools (php2rust-value), learned from the oracle.
+  php2rs-compatibility-tools (its module `value`), learned from the oracle.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - SQL through sqlx with bound parameters only. No `unsafe`. No

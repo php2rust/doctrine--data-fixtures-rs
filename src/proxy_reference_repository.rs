@@ -12,10 +12,10 @@ use std::fs;
 use std::path::Path;
 use std::sync::Arc;
 
-use php_value::constants::Registry;
-use php_value::serialize::{Classes, Unserializer, try_serialize};
-use php_value::{Key, PhpArray, PhpString, Thrown, Value, error_handler};
-use php2rust_doctrine_persistence::ObjectManager;
+use php2rs_compatibility_tools::value::constants::Registry;
+use php2rs_compatibility_tools::value::serialize::{Classes, Unserializer, try_serialize};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value, error_handler};
+use php2rs_doctrine_persistence::ObjectManager;
 
 use crate::reference_repository::{AbstractReferenceRepository, ReferenceRepository};
 

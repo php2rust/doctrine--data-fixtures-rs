@@ -17,8 +17,8 @@ use std::sync::Arc;
 #[cfg(feature = "mongodb-odm")]
 pub use mongodb_purger::{MongoDbPurgeMode, MongoDbPurger, MongoDbPurgerInterface};
 pub use orm_purger::{OrmPurger, PurgeMode};
-use php_value::Thrown;
-use php2rust_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
 #[cfg(feature = "phpcr-odm")]
 pub use phpcr_purger::{PhpcrPurger, PhpcrPurgerInterface};
 

@@ -17,8 +17,8 @@ use std::collections::HashMap;
 use std::mem;
 use std::sync::Arc;
 
-use php_value::Thrown;
-use php2rust_doctrine_orm::mapping::ClassMetadata;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_orm::mapping::ClassMetadata;
 
 use super::vertex::{Vertex, VertexState};
 use crate::exception::circular_reference;

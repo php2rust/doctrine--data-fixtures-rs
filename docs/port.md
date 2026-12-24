@@ -1,6 +1,6 @@
 # Doctrine Data Fixtures
 
-Private workspace crate: a port of `doctrine/data-fixtures` 2.2.1
+A port of `doctrine/data-fixtures` 2.2.1
 (`bf7ac3a0`): the parts for the ORM, and with the `mongodb-odm` cargo
 feature the parts for the MongoDB ODM, and with `phpcr-odm` those for the
 PHPCR ODM. MIT; the upstream source and tests are
@@ -8,9 +8,9 @@ copyright their authors (LICENSE-UPSTREAM). Unofficial, not affiliated with
 or endorsed by Doctrine.
 
 ```rust
-use php2rust_doctrine_data_fixtures::executor::{AbstractExecutor, OrmExecutor};
-use php2rust_doctrine_data_fixtures::purger::OrmPurger;
-use php2rust_doctrine_data_fixtures::{AbstractLoader, Loader};
+use php2rs_doctrine_data_fixtures::executor::{AbstractExecutor, OrmExecutor};
+use php2rs_doctrine_data_fixtures::purger::OrmPurger;
+use php2rs_doctrine_data_fixtures::{AbstractLoader, Loader};
 
 let mut loader = Loader::new();
 loader.add_fixture(Arc::new(UserFixture::default()))?;

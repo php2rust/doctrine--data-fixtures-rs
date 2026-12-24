@@ -2,10 +2,10 @@
 
 use std::sync::Arc;
 
-use php_value::Value;
-use php2rust_doctrine_data_fixtures::FixtureInterface;
-use php2rust_doctrine_data_fixtures::executor::{AbstractExecutor, OrmExecutor};
-use php2rust_doctrine_data_fixtures::purger::OrmPurger;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_doctrine_data_fixtures::FixtureInterface;
+use php2rs_doctrine_data_fixtures::executor::{AbstractExecutor, OrmExecutor};
+use php2rs_doctrine_data_fixtures::purger::OrmPurger;
 
 use crate::common::entities::{ROLE, USER};
 use crate::common::fixtures::{RoleFixture, UserFixture};

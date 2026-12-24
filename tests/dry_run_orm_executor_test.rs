@@ -2,10 +2,10 @@
 
 use std::sync::Arc;
 
-use php_value::Thrown;
-use php2rust_doctrine_data_fixtures::FixtureInterface;
-use php2rust_doctrine_data_fixtures::executor::{AbstractExecutor, DryRunOrmExecutor};
-use php2rust_doctrine_orm::decorator::Decorated;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_data_fixtures::FixtureInterface;
+use php2rs_doctrine_data_fixtures::executor::{AbstractExecutor, DryRunOrmExecutor};
+use php2rs_doctrine_orm::decorator::Decorated;
 
 use crate::common::mocks::{MockEntityManager, MockFixture, MockPurger};
 use crate::common::{Em, assert_thrown, sqlite_entity_manager};

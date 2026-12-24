@@ -12,7 +12,16 @@ use std::pin::pin;
 use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll, Waker};
 
-use php_value::{Object, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_data_fixtures::executor::{
+    AbstractExecutor as _, PhpcrExecutor, TransactionalFunc, TransactionalInterface,
+};
+use php2rs_doctrine_data_fixtures::purger::{PhpcrPurger, PhpcrPurgerInterface, PurgerInterface};
+use php2rs_doctrine_data_fixtures::{AbstractFixture, FixtureInterface, SharedFixtureInterface};
+use php2rs_doctrine_dbal::DriverManager;
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
+use php2rs_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
 use php2rs_doctrine_phpcr_odm::document::Folder;
 use php2rs_doctrine_phpcr_odm::mapping::driver::AttributeDriver;
 use php2rs_doctrine_phpcr_odm::{
@@ -24,15 +33,6 @@ use php2rs_jackalope_jackalope_doctrine_dbal::{
 use php2rs_phpcr_phpcr::{
     CredentialsInterface, RepositoryFactoryInterface as _, SimpleCredentials,
 };
-use php2rust_doctrine_data_fixtures::executor::{
-    AbstractExecutor as _, PhpcrExecutor, TransactionalFunc, TransactionalInterface,
-};
-use php2rust_doctrine_data_fixtures::purger::{PhpcrPurger, PhpcrPurgerInterface, PurgerInterface};
-use php2rust_doctrine_data_fixtures::{AbstractFixture, FixtureInterface, SharedFixtureInterface};
-use php2rust_doctrine_dbal::DriverManager;
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
-use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
 use serde_json::{Value as Json, json};
 
 use crate::common::mocks::Calls;

@@ -4,11 +4,11 @@
 
 use std::sync::{Arc, Once};
 
-use php_value::serialize::Classes;
-use php_value::{Object, PhpArray, PhpObject, PhpString, Thrown, Value};
-use php2rust_doctrine_dbal::Exception;
-use php2rust_doctrine_dbal::platforms::AbstractPlatform;
-use php2rust_doctrine_dbal::types::{ConversionError, Type, TypeArgument, add_type};
+use php2rs_compatibility_tools::value::serialize::Classes;
+use php2rs_compatibility_tools::value::{Object, PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_doctrine_dbal::Exception;
+use php2rs_doctrine_dbal::platforms::AbstractPlatform;
+use php2rs_doctrine_dbal::types::{ConversionError, Type, TypeArgument, add_type};
 
 pub const UUID: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestValueObjects\\Uuid";
 

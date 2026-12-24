@@ -2,7 +2,7 @@
 //!
 //! Upstream: doctrine/data-fixtures src/Exception/CircularReferenceException.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// `Doctrine\Common\DataFixtures\Exception\CircularReferenceException`, a
 /// `LogicException`.

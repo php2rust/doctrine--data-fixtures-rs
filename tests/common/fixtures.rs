@@ -8,17 +8,17 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Once};
 
-use php_value::{Thrown, Value};
-use php2rust_doctrine_data_fixtures::loader::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_doctrine_data_fixtures::loader::{
     ABSTRACT_FIXTURE, FIXTURE_INTERFACE, FixtureFactory, SHARED_FIXTURE_INTERFACE, register_fixture,
 };
-use php2rust_doctrine_data_fixtures::{
+use php2rs_doctrine_data_fixtures::{
     AbstractFixture, DependentFixtureInterface, FixtureInterface, OrderedFixtureInterface,
     SharedFixtureInterface,
 };
-use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
-use php2rust_doctrine_persistence::ObjectManager;
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+use php2rs_doctrine_orm::entity_manager_interface::BoxFuture;
+use php2rs_doctrine_persistence::ObjectManager;
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use super::entities::{ROLE, new_user, role_named};
 use super::set;
