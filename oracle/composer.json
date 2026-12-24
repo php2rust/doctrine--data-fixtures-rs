@@ -4,6 +4,8 @@
         "doctrine/data-fixtures": "2.2.1",
         "doctrine/orm": "3.7.5",
         "doctrine/dbal": "4.6.0",
+        "doctrine/phpcr-odm": "3.0.0",
+        "jackalope/jackalope-doctrine-dbal": "2.0.3",
         "symfony/cache": "8.1.*"
     },
     "config": {

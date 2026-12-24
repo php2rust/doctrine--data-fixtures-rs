@@ -1,0 +1,91 @@
+[
+    [
+        "nodes",
+        [
+            "old"
+        ]
+    ],
+    [
+        "manager of the purger",
+        false
+    ],
+    [
+        "purge without a manager",
+        [
+            "Error",
+            "Call to a member function getPhpcrSession() on null"
+        ]
+    ],
+    [
+        "execute without a purger",
+        [
+            "Exception",
+            "Doctrine\\Common\\DataFixtures\\Purger\\PurgerInterface instance is required if you want to purge the database before loading your data fixtures."
+        ]
+    ],
+    [
+        "same manager",
+        true
+    ],
+    [
+        "nodes after the purge",
+        [
+            "first"
+        ]
+    ],
+    [
+        "nodes after append",
+        [
+            "first",
+            "second"
+        ]
+    ],
+    [
+        "first-before",
+        false,
+        null
+    ],
+    [
+        "reference",
+        false,
+        {
+            "Ok": "/first"
+        }
+    ],
+    [
+        "first-after",
+        true,
+        "/first"
+    ],
+    [
+        "reference",
+        true,
+        {
+            "Ok": "/first"
+        }
+    ],
+    [
+        "second-before",
+        false,
+        null
+    ],
+    [
+        "reference",
+        false,
+        {
+            "Ok": "/second"
+        }
+    ],
+    [
+        "second-after",
+        true,
+        "/second"
+    ],
+    [
+        "reference",
+        true,
+        {
+            "Ok": "/second"
+        }
+    ]
+]

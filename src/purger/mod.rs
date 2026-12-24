@@ -5,6 +5,8 @@
 #[cfg(feature = "mongodb-odm")]
 mod mongodb_purger;
 mod orm_purger;
+#[cfg(feature = "phpcr-odm")]
+mod phpcr_purger;
 
 #[expect(
     clippy::disallowed_types,
@@ -17,6 +19,8 @@ pub use mongodb_purger::{MongoDbPurgeMode, MongoDbPurger, MongoDbPurgerInterface
 pub use orm_purger::{OrmPurger, PurgeMode};
 use php_value::Thrown;
 use php2rust_doctrine_orm::entity_manager_interface::{BoxFuture, EntityManagerInterface};
+#[cfg(feature = "phpcr-odm")]
+pub use phpcr_purger::{PhpcrPurger, PhpcrPurgerInterface};
 
 /// `Doctrine\Common\DataFixtures\Purger\PurgerInterface`.
 pub trait PurgerInterface: Send + Sync {

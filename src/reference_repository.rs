@@ -15,6 +15,8 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use php_value::{Key, Object, PhpArray, Thrown, Value};
+#[cfg(feature = "phpcr-odm")]
+use php2rs_doctrine_phpcr_odm::DocumentManagerInterface as PhpcrDocumentManagerInterface;
 #[cfg(feature = "mongodb-odm")]
 use php2rust_doctrine_mongodb_odm::document_manager::{DocumentManager, document_manager_of};
 use php2rust_doctrine_orm::entity_manager_interface::{
@@ -86,6 +88,10 @@ impl ReferenceRepository {
         if let Some(dm) = document_manager_of(Arc::clone(&self.manager)) {
             return Ok(UnitOfWorkManager::MongoDb(dm));
         }
+        #[cfg(feature = "phpcr-odm")]
+        if let Some(dm) = phpcr_document_manager_of(Arc::clone(&self.manager)) {
+            return Ok(UnitOfWorkManager::Phpcr(dm));
+        }
         Err(Thrown::new(
             "Error",
             "Call to undefined method Doctrine\\Persistence\\ObjectManager::getUnitOfWork()",
@@ -99,20 +105,37 @@ pub(crate) enum UnitOfWorkManager {
     Orm(Arc<dyn EntityManagerInterface>),
     #[cfg(feature = "mongodb-odm")]
     MongoDb(Arc<DocumentManager>),
+    #[cfg(feature = "phpcr-odm")]
+    Phpcr(Arc<dyn PhpcrDocumentManagerInterface>),
+}
+
+/// The document manager of the PHPCR ODM behind an `ObjectManager`.
+#[cfg(feature = "phpcr-odm")]
+fn phpcr_document_manager_of(
+    manager: Arc<dyn ObjectManager>,
+) -> Option<Arc<dyn PhpcrDocumentManagerInterface>> {
+    manager
+        .into_any()?
+        .downcast::<Arc<dyn PhpcrDocumentManagerInterface>>()
+        .ok()
+        .map(|dm| *dm)
 }
 
 impl UnitOfWorkManager {
-    /// `$uow->isInIdentityMap($reference)`.
+    /// `$uow->isInIdentityMap($reference)`, or `contains()` of the PHPCR
+    /// ODM.
     fn is_in_identity_map(&self, reference: &Object) -> Result<bool, Thrown> {
         match self {
             Self::Orm(em) => em.get_unit_of_work().is_in_identity_map(reference),
             #[cfg(feature = "mongodb-odm")]
             Self::MongoDb(dm) => dm.get_unit_of_work().is_in_identity_map(reference),
+            #[cfg(feature = "phpcr-odm")]
+            Self::Phpcr(dm) => Ok(dm.get_unit_of_work().contains(reference)),
         }
     }
 
     /// `$uow->getEntityIdentifier($reference)`, or the ODM's
-    /// `getDocumentIdentifier()`.
+    /// `getDocumentIdentifier()`, or `getDocumentId()` of the PHPCR ODM.
     fn get_identifier(&self, reference: &Object) -> Result<Value, Thrown> {
         match self {
             Self::Orm(em) => Ok(Value::Array(
@@ -120,6 +143,11 @@ impl UnitOfWorkManager {
             )),
             #[cfg(feature = "mongodb-odm")]
             Self::MongoDb(dm) => Ok(dm.get_unit_of_work().get_document_identifier(reference)),
+            #[cfg(feature = "phpcr-odm")]
+            Self::Phpcr(dm) => dm
+                .get_unit_of_work()
+                .get_document_id(reference)
+                .map(Value::from),
         }
     }
 
@@ -133,6 +161,15 @@ impl UnitOfWorkManager {
             Self::Orm(em) => em.get_reference(class, identity).await,
             #[cfg(feature = "mongodb-odm")]
             Self::MongoDb(dm) => dm.get_reference(class, &identity).map(Some),
+            #[cfg(feature = "phpcr-odm")]
+            Self::Phpcr(dm) => {
+                let path = identity
+                    .to_php_string_or_stringable()
+                    .unwrap_or_default()
+                    .to_string_lossy()
+                    .into_owned();
+                dm.get_reference(class, &path).map(Some)
+            }
         }
     }
 }
@@ -143,7 +180,7 @@ pub trait AbstractReferenceRepository: Send + Sync {
     fn repository(&self) -> &ReferenceRepository;
 
     /// Gets the identifier of a reference: an array of the identifier
-    /// fields, or the identifier of a managed `MongoDB` document.
+    /// fields, or the identifier of a managed `MongoDB` or PHPCR document.
     ///
     /// # Errors
     ///

@@ -10,6 +10,8 @@
 #[cfg(feature = "mongodb-odm")]
 mod mongodb_executor;
 mod orm_executors;
+#[cfg(feature = "phpcr-odm")]
+mod phpcr_executor;
 
 use std::sync::Arc;
 
@@ -19,6 +21,8 @@ pub use orm_executors::{DryRunOrmExecutor, MultipleTransactionOrmExecutor, OrmEx
 use php_value::Thrown;
 use php2rust_doctrine_orm::entity_manager_interface::BoxFuture;
 use php2rust_doctrine_persistence::ObjectManager;
+#[cfg(feature = "phpcr-odm")]
+pub use phpcr_executor::{PhpcrExecutor, TransactionalFunc, TransactionalInterface};
 use psr_log::{Context, LoggerInterface};
 
 use crate::fixture::FixtureInterface;

@@ -16,9 +16,13 @@ path = "tests/main.rs"
 [features]
 # The MongoDB classes, as the package needs doctrine/mongodb-odm for them.
 mongodb-odm = ["dep:php2rust-doctrine-mongodb-odm"]
+# The PHPCR classes, as the package needs doctrine/phpcr-odm for them.
+phpcr-odm = ["dep:php2rs-doctrine-phpcr-odm", "dep:php2rs-phpcr-phpcr-utils"]
 
 [dependencies]
 php-value = { workspace = true }
+php2rs-doctrine-phpcr-odm = { workspace = true, optional = true }
+php2rs-phpcr-phpcr-utils = { workspace = true, optional = true }
 php2rust-doctrine-dbal = { workspace = true }
 php2rust-doctrine-event-manager = { workspace = true }
 php2rust-doctrine-mongodb-odm = { workspace = true, optional = true }
@@ -27,6 +31,8 @@ php2rust-doctrine-persistence = { workspace = true }
 psr-log = { workspace = true }
 
 [dev-dependencies]
+php2rs-jackalope-jackalope-doctrine-dbal = { workspace = true }
+php2rs-phpcr-phpcr = { workspace = true }
 php2rust-mongodb = { workspace = true }
 serde_json = "1.0.154"
 tokio = { version = "1.54.1", features = ["macros", "rt"] }
@@ -47,6 +53,11 @@ resolver = "3"
 # README.md).
 [workspace.dependencies]
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-doctrine-phpcr-odm = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--phpcr-odm-rs", branch = "main" }
+php2rs-phpcr-phpcr-utils = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-utils-rs", branch = "main" }
+# The content repository of the PHPCR tests: Jackalope on SQLite.
+php2rs-jackalope-jackalope-doctrine-dbal = { version = "0.1.0", git = "https://github.com/php2rust/jackalope--jackalope-doctrine-dbal-rs", branch = "main" }
+php2rs-phpcr-phpcr = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-rs", branch = "main" }
 php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main" }
 php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
 php2rust-doctrine-mongodb-odm = { git = "https://github.com/php2rust/doctrine--mongodb-odm-rs", branch = "main" }

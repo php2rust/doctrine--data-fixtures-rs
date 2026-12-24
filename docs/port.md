@@ -2,7 +2,8 @@
 
 Private workspace crate: a port of `doctrine/data-fixtures` 2.2.1
 (`bf7ac3a0`): the parts for the ORM, and with the `mongodb-odm` cargo
-feature the parts for the MongoDB ODM. MIT; the upstream source and tests are
+feature the parts for the MongoDB ODM, and with `phpcr-odm` those for the
+PHPCR ODM. MIT; the upstream source and tests are
 copyright their authors (LICENSE-UPSTREAM). Unofficial, not affiliated with
 or endorsed by Doctrine.
 
@@ -26,10 +27,8 @@ executor.execute(&loader.get_fixtures()?, false).await?;
 | `AbstractExecutor`, `ORMExecutor`, `MultipleTransactionORMExecutor`, `DryRunORMExecutor` | `src/Executor/` | AbstractExecutorTest 2 of 2, ORMExecutorTest 8 of 8, ORMExecutorSharedFixtureTest 2 of 2, DryRunORMExecutorTest 3 of 3 |
 | `ORMPurger` | `src/Purger/ORMPurger.php` | ORMPurgerTest 5 of 5, ORMPurgerExcludeTest 2 of 2 |
 | `MongoDBReferenceListener`, `MongoDBExecutor`, `MongoDBPurger`, `MongoDBPurgeMode` (feature `mongodb-odm`) | `src/Event/Listener/MongoDBReferenceListener.php`, `src/Executor/MongoDBExecutor.php`, `src/Purger/MongoDB*.php` | MongoDBPurgerTest 2 of 2, on a server |
+| `PHPCRExecutor`, `PHPCRPurger`, `PHPCRPurgerInterface` (feature `phpcr-odm`) | `src/Executor/PHPCRExecutor.php`, `src/Purger/PHPCR*.php` | PHPCRExecutorTest 5 of 5; PHP and the port give the same answers on Jackalope |
 | `TopologicalSorter`, `Vertex` | `src/Sorter/` | TopologicalSorterTest 6 of 6, VertexTest 1 of 1 |
-
-Not ported yet (`pending` in the ledgers): the PHPCR classes, with
-PHPCRExecutorTest (5 tests). They need the PHPCR ODM, which has no port.
 
 The MongoDB tests run on the server of `DOCTRINE_MONGODB_SERVER` and are
 skipped without it:
@@ -41,8 +40,9 @@ DOCTRINE_MONGODB_SERVER=mongodb://127.0.0.1:27017 cargo test --features mongodb-
 
 `tests/data_fixtures_vectors.rs` compares the port with PHP 8.4.27: 600 random
 sets of fixtures in the `Loader`, 400 random graphs in the `TopologicalSorter`,
-the SQL of `ORMPurger` and `ProxyReferenceRepository::serialize()`
-(`scripts/record.sh`).
+the SQL of `ORMPurger` and `ProxyReferenceRepository::serialize()`.
+`tests/phpcr_executor_test.rs` compares the executor, the purger and the
+references for PHPCR (`scripts/record.sh`).
 
 The differences from PHP, with their reasons and tests, are in
 [differences.md](differences.md).

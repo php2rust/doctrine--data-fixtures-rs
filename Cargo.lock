@@ -9,6 +9,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
+name = "aead"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
+dependencies = [
+ "crypto-common",
+ "inout",
+]
+
+[[package]]
+name = "aes"
+version = "0.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
+dependencies = [
+ "cipher",
+ "cpubits",
+ "cpufeatures",
+]
+
+[[package]]
+name = "aes-gcm"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
+dependencies = [
+ "aead",
+ "aes",
+ "cipher",
+ "ctr",
+ "ctutils",
+ "ghash",
+]
+
+[[package]]
 name = "ahash"
 version = "0.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -101,10 +136,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "base16ct"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
+
+[[package]]
 name = "base64"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+
+[[package]]
+name = "base64ct"
+version = "1.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "bit-set"
@@ -159,6 +206,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
 dependencies = [
  "hybrid-array",
+ "zeroize",
+]
+
+[[package]]
+name = "block-padding"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
+dependencies = [
+ "hybrid-array",
 ]
 
 [[package]]
@@ -196,6 +253,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
+name = "cbc"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "cc"
 version = "1.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -222,6 +288,17 @@ dependencies = [
  "cfg-if",
  "cpufeatures",
  "rand_core 0.10.1",
+]
+
+[[package]]
+name = "cipher"
+version = "0.5.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "45b4c992923b8e9b6bbf40cbc26a6e531c07c128d8baf2ec9ff67fddbfaf88b5"
+dependencies = [
+ "block-buffer",
+ "crypto-common",
+ "inout",
 ]
 
 [[package]]
@@ -299,6 +376,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
 
 [[package]]
+name = "core_detect"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
+
+[[package]]
 name = "core_maths"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -306,6 +389,12 @@ checksum = "77745e017f5edba1a9c1d854f6f3a52dac8a12dd5af5d2f54aecf61e43d80d30"
 dependencies = [
  "libm",
 ]
+
+[[package]]
+name = "cpubits"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
 
 [[package]]
 name = "cpufeatures"
@@ -362,12 +451,39 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
+name = "crypto-bigint"
+version = "0.7.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c20ddcb723ddbfd26159cd407e040dcfd3b07b1021a0d9548a8a63d3bdd47ddd"
+dependencies = [
+ "cpubits",
+ "ctutils",
+ "getrandom 0.4.4",
+ "num-traits",
+ "rand_core 0.10.1",
+ "serdect",
+ "zeroize",
+]
+
+[[package]]
 name = "crypto-common"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
 dependencies = [
+ "getrandom 0.4.4",
  "hybrid-array",
+ "rand_core 0.10.1",
+]
+
+[[package]]
+name = "crypto-primes"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
+dependencies = [
+ "crypto-bigint",
+ "rand_core 0.10.1",
 ]
 
 [[package]]
@@ -389,6 +505,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "704a3c26996a80471189265814dbc2c257598b96b8a7feae2d31ace646bb9782"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "ctr"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "baaca1c4b237092596f64d571e9db6ce4109c4ef9742e27590f1709594461f21"
+dependencies = [
+ "cipher",
 ]
 
 [[package]]
@@ -441,6 +566,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
 
 [[package]]
+name = "der"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+dependencies = [
+ "const-oid",
+ "pem-rfc7468",
+ "zeroize",
+]
+
+[[package]]
 name = "deranged"
 version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -469,6 +605,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "des"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "916a94e407b54f9034d71dd748234cd1e516ced6284009906ae246f177eafe5a"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "digest"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -478,6 +623,7 @@ dependencies = [
  "const-oid",
  "crypto-common",
  "ctutils",
+ "zeroize",
 ]
 
 [[package]]
@@ -510,6 +656,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "egulias-email-validator"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/egulias--email-validator-rs?branch=main#5070f8583e563ad97e878d7ef93bdb4cf5694c96"
+dependencies = [
+ "encoding_rs",
+ "icu_properties",
+ "idna",
+ "php2rust-doctrine-lexer",
+ "php2rust-regex",
+ "php2rust-value",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -526,6 +685,20 @@ name = "embedded-io"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
+
+[[package]]
+name = "encoding_rs"
+version = "0.8.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
+dependencies = [
+ "cfg-if",
+ "core_detect",
+ "multiversion_no_op",
+ "rustversion",
+ "scopeguard",
+ "simdutf8",
+]
 
 [[package]]
 name = "equivalent"
@@ -744,6 +917,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ghash"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2eecf2d5dc9b66b732b97707a0210906b1d30523eb773193ab777c0c84b3e8d5"
+dependencies = [
+ "polyval",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -846,7 +1028,7 @@ dependencies = [
 [[package]]
 name = "icu-transliterator"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "icu_casemap",
  "icu_experimental",
@@ -1188,6 +1370,16 @@ checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
 dependencies = [
  "equivalent",
  "hashbrown",
+]
+
+[[package]]
+name = "inout"
+version = "0.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a580c13f0ffc335ef42dd3f6b1a41b726051c5e1656d9a3aa6fddb3c5dfbbf9"
+dependencies = [
+ "block-padding",
+ "hybrid-array",
 ]
 
 [[package]]
@@ -1644,6 +1836,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "multiversion_no_op"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+
+[[package]]
 name = "ndk-context"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1743,6 +1941,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629"
 dependencies = [
  "digest",
+ "hmac",
+]
+
+[[package]]
+name = "pem-rfc7468"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6305423e0e7738146434843d1694d621cce767262b2a86910beab705e4493d9"
+dependencies = [
+ "base64ct",
 ]
 
 [[package]]
@@ -1805,27 +2013,185 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-dom-xpath"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
+dependencies = [
+ "php2rust-dom-html",
+]
+
+[[package]]
+name = "php2rs-compatibility-tools"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "fancy-regex",
+ "getrandom 0.4.4",
+ "icu_collator",
+ "icu_locale_core",
+ "icu_normalizer",
+ "icu_properties",
+ "idna",
+ "jiff 1.1.1",
+]
+
+[[package]]
+name = "php2rs-doctrine-collections"
+version = "0.1.0+3.1.0"
+source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#27fcc0abfef64dda7dfe4266a054d779b14cc63d"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-deprecations",
+]
+
+[[package]]
+name = "php2rs-doctrine-deprecations"
+version = "0.1.0+1.1.6"
+source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-doctrine-event-manager"
+version = "0.1.0+2.1.1"
+source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#dc2d956e6d1a8e4a9c0e199a897fcf6df93ed88c"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-doctrine-inflector"
+version = "0.1.0+2.1.0"
+source = "git+https://github.com/php2rust/doctrine--inflector-rs?branch=main#0d8f32c13e60418094133008670c4d3b07de5d8a"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-doctrine-lexer"
+version = "0.1.0+3.0.3"
+source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#b91d351dd2b8343bcc6fd86e55861a6e0666d1c7"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-doctrine-persistence"
+version = "0.1.0+4.2.1"
+source = "git+https://github.com/php2rust/doctrine--persistence-rs?branch=main#35b3ad95519612096821521bf2935df507934fc8"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-collections",
+ "php2rs-doctrine-deprecations",
+ "php2rs-doctrine-event-manager",
+]
+
+[[package]]
+name = "php2rs-doctrine-phpcr-odm"
+version = "0.1.0+3.0.0"
+source = "git+https://github.com/php2rust/doctrine--phpcr-odm-rs?branch=main#e31588ad3f89d85eed249863494ab37810188322"
+dependencies = [
+ "indexmap",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-collections",
+ "php2rs-doctrine-event-manager",
+ "php2rs-doctrine-persistence",
+ "php2rs-phpcr-phpcr",
+ "php2rs-phpcr-phpcr-utils",
+ "symfony-mime",
+ "symfony-yaml",
+]
+
+[[package]]
+name = "php2rs-jackalope-jackalope"
+version = "0.1.0+2.0.1"
+source = "git+https://github.com/php2rust/jackalope--jackalope-rs?branch=main#f8c2fe392c13ef3e2c8d87aa57612079aa40ae82"
+dependencies = [
+ "indexmap",
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-log",
+ "php2rs-phpcr-phpcr",
+ "php2rs-phpcr-phpcr-utils",
+ "quick-xml",
+]
+
+[[package]]
+name = "php2rs-jackalope-jackalope-doctrine-dbal"
+version = "0.1.0+2.0.3"
+source = "git+https://github.com/php2rust/jackalope--jackalope-doctrine-dbal-rs?branch=main#00138c6a248658f55262065f4fa73bbba767a984"
+dependencies = [
+ "indexmap",
+ "php-dom-xpath",
+ "php2rust-doctrine-dbal",
+ "php2rust-jackalope",
+ "php2rust-phpcr",
+ "php2rust-phpcr-utils",
+ "php2rust-regex",
+ "php2rust-value",
+ "psr-simple-cache",
+ "quick-xml",
+ "rusqlite",
+]
+
+[[package]]
+name = "php2rs-php-fig-container"
+version = "0.1.0+2.0.2"
+source = "git+https://github.com/php2rust/php-fig--container-rs?branch=main#7419508a81c77b38f04f108d9f82dcda845b7d70"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-php-fig-log"
+version = "0.1.0+3.0.2"
+source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-phpcr-phpcr"
+version = "0.1.0+2.1.14"
+source = "git+https://github.com/php2rust/phpcr--phpcr-rs?branch=main#10f1019d94026f5e2242030587a27dc244e588db"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-phpcr-phpcr-utils"
+version = "0.1.0+2.0.3"
+source = "git+https://github.com/php2rust/phpcr--phpcr-utils-rs?branch=main#ca60fc0f5532ae6cf0418682c3fc677d00429153"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-phpcr-phpcr",
+ "uuid",
+]
+
+[[package]]
 name = "php2rust-date"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "jiff 1.1.1",
- "php2rust-value",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
 name = "php2rust-doctrine-collections"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#fac34c106d4e6d49c8197868c9be9a728d1ac88a"
+source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#27fcc0abfef64dda7dfe4266a054d779b14cc63d"
 dependencies = [
- "php2rust-doctrine-deprecations",
- "php2rust-value",
+ "php2rs-doctrine-collections",
 ]
 
 [[package]]
 name = "php2rust-doctrine-data-fixtures"
 version = "0.1.0"
 dependencies = [
+ "php2rs-doctrine-phpcr-odm",
+ "php2rs-jackalope-jackalope-doctrine-dbal",
+ "php2rs-phpcr-phpcr",
+ "php2rs-phpcr-phpcr-utils",
  "php2rust-doctrine-dbal",
  "php2rust-doctrine-event-manager",
  "php2rust-doctrine-mongodb-odm",
@@ -1841,7 +2207,7 @@ dependencies = [
 [[package]]
 name = "php2rust-doctrine-dbal"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#c428840b4bf0388b1fcc0dcd8e1442e75a9e3544"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#202b420f28ae3b439eb5384438acc4f8f7629324"
 dependencies = [
  "php2rust-doctrine-deprecations",
  "php2rust-regex",
@@ -1856,35 +2222,33 @@ dependencies = [
 [[package]]
 name = "php2rust-doctrine-deprecations"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#6857ef3ad86f27510a848c803b216d01993c5870"
+source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
 dependencies = [
- "php2rust-value",
+ "php2rs-doctrine-deprecations",
 ]
 
 [[package]]
 name = "php2rust-doctrine-event-manager"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#afc9152c3804909aec074abceacd14cd693dc62a"
+source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#dc2d956e6d1a8e4a9c0e199a897fcf6df93ed88c"
 dependencies = [
- "php2rust-value",
+ "php2rs-doctrine-event-manager",
 ]
 
 [[package]]
 name = "php2rust-doctrine-inflector"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--inflector-rs?branch=main#55696115b285262095a9ae825e3033953d5cb991"
+source = "git+https://github.com/php2rust/doctrine--inflector-rs?branch=main#0d8f32c13e60418094133008670c4d3b07de5d8a"
 dependencies = [
- "php2rust-regex",
- "php2rust-value",
+ "php2rs-doctrine-inflector",
 ]
 
 [[package]]
 name = "php2rust-doctrine-lexer"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#c4dac65c88645f411f637bead4357c6135d16e5f"
+source = "git+https://github.com/php2rust/doctrine--lexer-rs?branch=main#b91d351dd2b8343bcc6fd86e55861a6e0666d1c7"
 dependencies = [
- "php2rust-regex",
- "php2rust-value",
+ "php2rs-doctrine-lexer",
 ]
 
 [[package]]
@@ -1903,7 +2267,7 @@ dependencies = [
 [[package]]
 name = "php2rust-doctrine-orm"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#9ca99f498b9c0a1686442c87154ef3a468799aa1"
+source = "git+https://github.com/php2rust/doctrine--orm-rs?branch=main#a4a4472b3ec32ed43e70968a69bf0e9b9280fd70"
 dependencies = [
  "md-5",
  "php2rust-doctrine-collections",
@@ -1921,18 +2285,26 @@ dependencies = [
 [[package]]
 name = "php2rust-doctrine-persistence"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--persistence-rs?branch=main#42dff57fea312d2b888d262795a9b9cd180a03c1"
+source = "git+https://github.com/php2rust/doctrine--persistence-rs?branch=main#35b3ad95519612096821521bf2935df507934fc8"
 dependencies = [
- "php2rust-doctrine-collections",
- "php2rust-doctrine-deprecations",
- "php2rust-doctrine-event-manager",
- "php2rust-value",
+ "php2rs-doctrine-persistence",
 ]
 
 [[package]]
 name = "php2rust-dom"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rust-dom-html"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
 
 [[package]]
 name = "php2rust-ext-mongodb"
@@ -1946,14 +2318,17 @@ dependencies = [
 [[package]]
 name = "php2rust-intl"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "icu_collator",
- "icu_locale_core",
- "icu_normalizer",
- "icu_properties",
- "idna",
- "php2rust-value",
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rust-jackalope"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/jackalope--jackalope-rs?branch=main#f8c2fe392c13ef3e2c8d87aa57612079aa40ae82"
+dependencies = [
+ "php2rs-jackalope-jackalope",
 ]
 
 [[package]]
@@ -1966,17 +2341,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rust-phpcr"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/phpcr--phpcr-rs?branch=main#10f1019d94026f5e2242030587a27dc244e588db"
+dependencies = [
+ "php2rs-phpcr-phpcr",
+]
+
+[[package]]
+name = "php2rust-phpcr-utils"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/phpcr--phpcr-utils-rs?branch=main#ca60fc0f5532ae6cf0418682c3fc677d00429153"
+dependencies = [
+ "php2rs-phpcr-phpcr-utils",
+]
+
+[[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "fancy-regex",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
 name = "php2rust-symfony-console"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "fancy-regex",
  "getrandom 0.4.4",
@@ -2000,15 +2391,14 @@ dependencies = [
 [[package]]
 name = "php2rust-symfony-deprecation-contracts"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "getrandom 0.4.4",
- "jiff 1.1.1",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -2018,10 +2408,60 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
+name = "pkcs1"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
+dependencies = [
+ "der",
+ "spki",
+]
+
+[[package]]
+name = "pkcs5"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "63d440a804ec8d6fafbb6b84471e013286658d373248927692ab3366686220ca"
+dependencies = [
+ "aes",
+ "aes-gcm",
+ "cbc",
+ "der",
+ "pbkdf2",
+ "rand_core 0.10.1",
+ "scrypt",
+ "sha2",
+ "spki",
+]
+
+[[package]]
+name = "pkcs8"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+dependencies = [
+ "der",
+ "pkcs5",
+ "rand_core 0.10.1",
+ "spki",
+]
+
+[[package]]
 name = "pkg-config"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+
+[[package]]
+name = "polyval"
+version = "0.7.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0fa31d631f2b2cb2a544d0aa321ce847a94764d701ca2becc411138b93d49cd"
+dependencies = [
+ "cpubits",
+ "cpufeatures",
+ "universal-hash",
+]
 
 [[package]]
 name = "portable-atomic"
@@ -2111,15 +2551,23 @@ dependencies = [
 [[package]]
 name = "psr-container"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--container-rs?branch=main#cde963f21b2534b081657704c39b23069157d0e7"
+source = "git+https://github.com/php2rust/php-fig--container-rs?branch=main#7419508a81c77b38f04f108d9f82dcda845b7d70"
 dependencies = [
- "php2rust-value",
+ "php2rs-php-fig-container",
 ]
 
 [[package]]
 name = "psr-log"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#2e9a33e8a7fc52f05a604d097dce30335be1c88b"
+source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
+dependencies = [
+ "php2rs-php-fig-log",
+]
+
+[[package]]
+name = "psr-simple-cache"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/php-fig--simple-cache-rs?branch=main#abb655f53cd9be1e0f97823a07a868043992eadb"
 dependencies = [
  "php2rust-value",
 ]
@@ -2148,6 +2596,15 @@ dependencies = [
  "thiserror",
  "tracing",
  "uuid",
+]
+
+[[package]]
+name = "quick-xml"
+version = "0.42.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
+dependencies = [
+ "memchr",
 ]
 
 [[package]]
@@ -2224,6 +2681,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
+name = "rc2"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ceda21af1ae61033b63175653a1af86cae399d79cd03ca80ba347eb3a6c4a7fe"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "redox_syscall"
 version = "0.5.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2279,6 +2745,27 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "rsa"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
+dependencies = [
+ "const-oid",
+ "crypto-bigint",
+ "crypto-common",
+ "crypto-primes",
+ "digest",
+ "hmac",
+ "pkcs1",
+ "pkcs8",
+ "rand_core 0.10.1",
+ "sha2",
+ "signature",
+ "spki",
+ "zeroize",
 ]
 
 [[package]]
@@ -2375,10 +2862,32 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
+name = "salsa20"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f874456e72520ff1375a06c588eaf074b0f01f9e9e1aada45bd9b7954a6e42c"
+dependencies = [
+ "cfg-if",
+ "cipher",
+]
+
+[[package]]
 name = "scopeguard"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+
+[[package]]
+name = "scrypt"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d87af57419b594aa23fa95f09f0e06d80d84ba01c26148c43844cad6ff4485f0"
+dependencies = [
+ "cfg-if",
+ "pbkdf2",
+ "salsa20",
+ "sha2",
+]
 
 [[package]]
 name = "semver"
@@ -2462,6 +2971,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "serdect"
+version = "0.4.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66cf8fedced2fcf12406bcb34223dffb92eaf34908ede12fed414c82b7f00b3e"
+dependencies = [
+ "base16ct",
+ "serde",
+]
+
+[[package]]
 name = "sha1"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2497,6 +3016,16 @@ checksum = "e8688983a5d291cd2220e0f2823aa7b29a2c221ae7066b5815408ea3a3808a34"
 dependencies = [
  "errno",
  "libc",
+]
+
+[[package]]
+name = "signature"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+dependencies = [
+ "digest",
+ "rand_core 0.10.1",
 ]
 
 [[package]]
@@ -2540,6 +3069,16 @@ checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "spki"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+dependencies = [
+ "base64ct",
+ "der",
 ]
 
 [[package]]
@@ -2587,7 +3126,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 [[package]]
 name = "symfony-clock"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "php2rust-date",
  "php2rust-value",
@@ -2596,12 +3135,12 @@ dependencies = [
 [[package]]
 name = "symfony-event-dispatcher-contracts"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 
 [[package]]
 name = "symfony-filesystem"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "getrandom 0.4.4",
  "php2rust-symfony-deprecation-contracts",
@@ -2612,16 +3151,38 @@ dependencies = [
 [[package]]
 name = "symfony-finder"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "php2rust-regex",
  "php2rust-value",
 ]
 
 [[package]]
+name = "symfony-mime"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
+dependencies = [
+ "aes",
+ "cbc",
+ "des",
+ "egulias-email-validator",
+ "getrandom 0.4.4",
+ "idna",
+ "magic-db",
+ "php2rust-date",
+ "php2rust-regex",
+ "php2rust-value",
+ "pure-magic",
+ "rc2",
+ "rsa",
+ "sha2",
+ "symfony-finder",
+]
+
+[[package]]
 name = "symfony-process"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "php2rust-value",
  "rustix",
@@ -2630,7 +3191,7 @@ dependencies = [
 [[package]]
 name = "symfony-service-contracts"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "php2rust-value",
  "psr-container",
@@ -2639,12 +3200,12 @@ dependencies = [
 [[package]]
 name = "symfony-stopwatch"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 
 [[package]]
 name = "symfony-string"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "getrandom 0.4.4",
  "icu-transliterator",
@@ -2658,11 +3219,20 @@ dependencies = [
 [[package]]
 name = "symfony-translation-contracts"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#c2cdade0ab548f6cfea44821e74229d0d201f80a"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
 dependencies = [
  "php2rust-intl",
  "php2rust-regex",
  "php2rust-value",
+]
+
+[[package]]
+name = "symfony-yaml"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25f43bb33c529ec4d2e37758f36fcc2f95eb"
+dependencies = [
+ "php2rust-value",
+ "regex",
 ]
 
 [[package]]
@@ -2968,6 +3538,16 @@ name = "unicode-segmentation"
 version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
+
+[[package]]
+name = "universal-hash"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4987bdc12753382e0bec4a65c50738ffaabc998b9cdd1f952fb5f39b0048a96"
+dependencies = [
+ "crypto-common",
+ "ctutils",
+]
 
 [[package]]
 name = "untrusted"

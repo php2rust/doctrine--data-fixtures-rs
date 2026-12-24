@@ -27,6 +27,8 @@ mod orm_executor_shared_fixture_test;
 mod orm_executor_test;
 mod orm_purger_exclude_test;
 mod orm_purger_test;
+#[cfg(feature = "phpcr-odm")]
+mod phpcr_executor_test;
 mod proxy_reference_repository_test;
 mod reference_repository_test;
 mod topological_sorter_test;

@@ -10,7 +10,7 @@ src/Executor/MongoDBExecutor.php	MongoDBExecutor	43	ported	src/executor/mongodb_
 src/Executor/MultipleTransactionORMExecutor.php	MultipleTransactionORMExecutor	17	ported	src/executor/orm_executors.rs
 src/Executor/ORMExecutor.php	ORMExecutor	19	ported	src/executor/orm_executors.rs
 src/Executor/ORMExecutorCommon.php	ORMExecutorCommon	43	ported	src/executor/orm_executors.rs
-src/Executor/PHPCRExecutor.php	PHPCRExecutor	38	pending	
+src/Executor/PHPCRExecutor.php	PHPCRExecutor	38	ported	src/executor/phpcr_executor.rs
 src/FixtureInterface.php	FixtureInterface	7	ported	src/fixture.rs
 src/Loader.php	Loader	261	ported	src/loader.rs
 src/OrderedFixtureInterface.php	OrderedFixtureInterface	6	ported	src/fixture.rs
@@ -20,8 +20,8 @@ src/Purger/MongoDBPurger.php	MongoDBPurger	58	ported	src/purger/mongodb_purger.r
 src/Purger/MongoDBPurgerInterface.php	MongoDBPurgerInterface	7	ported	src/purger/mongodb_purger.rs
 src/Purger/ORMPurger.php	ORMPurger	166	ported	src/purger/orm_purger.rs
 src/Purger/ORMPurgerInterface.php	ORMPurgerInterface	7	ported	src/purger/mod.rs
-src/Purger/PHPCRPurger.php	PHPCRPurger	24	pending	
-src/Purger/PHPCRPurgerInterface.php	PHPCRPurgerInterface	7	pending	
+src/Purger/PHPCRPurger.php	PHPCRPurger	24	ported	src/purger/phpcr_purger.rs
+src/Purger/PHPCRPurgerInterface.php	PHPCRPurgerInterface	7	ported	src/purger/phpcr_purger.rs
 src/Purger/PurgerInterface.php	PurgerInterface	6	ported	src/purger/mod.rs
 src/ReferenceRepository.php	ReferenceRepository	116	ported	src/reference_repository.rs
 src/SharedFixtureInterface.php	SharedFixtureInterface	6	ported	src/fixture.rs
