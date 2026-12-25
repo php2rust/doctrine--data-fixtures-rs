@@ -1,7 +1,7 @@
 [package]
 name = "php2rs-doctrine-data-fixtures"
 # This crate's own version, then the version of doctrine/data-fixtures it ports.
-version = "0.1.0+2.2.1"
+version = "0.1.0+2.3.0"
 edition = "2024"
 license = "MIT"
 # Not published before the owner's decision.

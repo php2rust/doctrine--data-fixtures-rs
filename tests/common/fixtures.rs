@@ -23,9 +23,9 @@ use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 use super::entities::{ROLE, new_user, role_named};
 use super::set;
 
-pub const MY_FIXTURE_1: &str = "TestFixtures\\MyFixture1";
-pub const MY_FIXTURE_2: &str = "TestFixtures\\MyFixture2";
-pub const NOT_A_FIXTURE: &str = "TestFixtures\\NotAFixture";
+pub const MY_FIXTURE_1: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestFixtures\\MyFixture1";
+pub const MY_FIXTURE_2: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestFixtures\\MyFixture2";
+pub const NOT_A_FIXTURE: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestFixtures\\NotAFixture";
 const ROLE_FIXTURE: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestFixtures\\RoleFixture";
 const USER_FIXTURE: &str = "Doctrine\\Tests\\Common\\DataFixtures\\TestFixtures\\UserFixture";
 
