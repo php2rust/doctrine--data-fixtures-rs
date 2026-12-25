@@ -81,7 +81,9 @@ pub fn register_fixture(info: ClassInfo, factory: FixtureFactory) -> bool {
 ///
 /// # Errors
 ///
-/// PHP's `Error` for a class without a registered constructor.
+/// PHP's `Error` for a class that is not declared, and its
+/// `ArgumentCountError` for a declared one without a registered
+/// constructor: its constructor has required arguments.
 #[expect(
     clippy::disallowed_methods,
     reason = "the lock guards one lookup: PHP has no locks to poison"
@@ -92,9 +94,17 @@ pub fn new_fixture(class: &str) -> Result<Arc<dyn FixtureInterface>, Thrown> {
         .unwrap_or_else(PoisonError::into_inner)
         .get(&class.to_ascii_lowercase())
         .cloned();
-    factory
-        .map(|new| new())
-        .ok_or_else(|| Thrown::new("Error", format!("Class \"{class}\" not found"), 0))
+    factory.map(|new| new()).ok_or_else(|| {
+        if class_exists(class) {
+            Thrown::new(
+                "ArgumentCountError",
+                format!("Too few arguments to function {class}::__construct(), 0 passed"),
+                0,
+            )
+        } else {
+            Thrown::new("Error", format!("Class \"{class}\" not found"), 0)
+        }
+    })
 }
 
 fn invalid_argument(message: String) -> Thrown {
@@ -319,6 +329,11 @@ pub fn add_fixture<L: AbstractLoader + ?Sized>(
                 continue;
             }
 
+            // Skip adding dependency if already added, avoids issues instantiating fixtures which may have dependencies
+            if loader.loader().find(&class).is_some() {
+                continue;
+            }
+
             let dependency = loader.create_fixture(&class)?;
             loader.add_fixture(dependency)?;
         }
@@ -457,7 +472,9 @@ pub trait AbstractLoader {
     ///
     /// # Errors
     ///
-    /// PHP's `Error` for a class without a registered constructor.
+    /// PHP's `Error` for a class that is not declared, and its
+    /// `ArgumentCountError` for a declared one without a registered
+    /// constructor: its constructor has required arguments.
     fn create_fixture(&self, class: &str) -> Result<Arc<dyn FixtureInterface>, Thrown> {
         new_fixture(class)
     }

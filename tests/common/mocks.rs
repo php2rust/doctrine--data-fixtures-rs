@@ -1,6 +1,6 @@
 //! The mock objects of the tests: they count the calls.
 //!
-//! Upstream: doctrine/data-fixtures tests/Mock/ForwardCompatibleEntityManager.php
+//! Upstream: doctrine/data-fixtures tests/Common/DataFixtures/Executor/DryRunORMExecutorTest.php
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -113,7 +113,7 @@ impl OrmPurgerInterface for MockPurger {
     }
 }
 
-/// `createMock(ForwardCompatibleEntityManager::class)`, and the
+/// `createMock(EntityManagerInterface::class)`, and the
 /// `EntityManager` with some mocked methods of `DryRunORMExecutorTest`.
 pub struct MockEntityManager {
     wrapped: Em,

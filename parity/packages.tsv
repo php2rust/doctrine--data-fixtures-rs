@@ -2,4 +2,4 @@
 # composer.lock).
 # Checked out at upstream/<package> by scripts/fetch-upstream.sh.
 # package	version	reference	repository
-doctrine/data-fixtures	2.2.1	bf7ac3a050b54b261cedfb3d0a44733819062275	https://github.com/doctrine/data-fixtures.git
+doctrine/data-fixtures	2.3.0	dbd26375ff0ad85f9cc80647e470290a9702e86d	https://github.com/doctrine/data-fixtures.git

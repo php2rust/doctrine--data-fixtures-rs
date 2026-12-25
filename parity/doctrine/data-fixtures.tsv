@@ -1,4 +1,4 @@
-# doctrine/data-fixtures at bf7ac3a050b54b261cedfb3d0a44733819062275: upstream test	method	status	rust test
+# doctrine/data-fixtures at dbd26375ff0ad85f9cc80647e470290a9702e86d: upstream test	method	status	rust test
 tests/Common/DataFixtures/DependentFixtureTest.php	DependentFixtureTest::testInCaseAFixtureHasAnUnexistentDependencyOrIfItWasntLoadedThrowsException	ported	tests/dependent_fixture_test.rs::testInCaseAFixtureHasAnUnexistentDependencyOrIfItWasntLoadedThrowsException
 tests/Common/DataFixtures/DependentFixtureTest.php	DependentFixtureTest::testInCaseGetFixturesReturnsDifferentResultsEachTime	ported	tests/dependent_fixture_test.rs::testInCaseGetFixturesReturnsDifferentResultsEachTime
 tests/Common/DataFixtures/DependentFixtureTest.php	DependentFixtureTest::testInCaseThereAreFixturesOrderedByNumberAndByDependenciesBothOrdersAreExecuted	ported	tests/dependent_fixture_test.rs::testInCaseThereAreFixturesOrderedByNumberAndByDependenciesBothOrdersAreExecuted
@@ -28,6 +28,8 @@ tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::test
 tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testExecuteSingleFixtureWithNoPurge	ported	tests/phpcr_executor_test.rs::testExecuteSingleFixtureWithNoPurge
 tests/Common/DataFixtures/Executor/PHPCRExecutorTest.php	PHPCRExecutorTest::testFailedTransactionalStopsPurgingAndFixtureLoading	ported	tests/phpcr_executor_test.rs::testFailedTransactionalStopsPurgingAndFixtureLoading
 tests/Common/DataFixtures/FixtureTest.php	FixtureTest::testFixtureInterface	ported	tests/fixture_test.rs::testFixtureInterface
+tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testAddFixtureWithDependencyError	ported	tests/loader_test.rs::testAddFixtureWithDependencyError
+tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testAddFixtureWithDependencyPreLoaded	ported	tests/loader_test.rs::testAddFixtureWithDependencyPreLoaded
 tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testGetFixture	ported	tests/loader_test.rs::testGetFixture
 tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testLoadFromDirectory	ported	tests/loader_test.rs::testLoadFromDirectory
 tests/Common/DataFixtures/LoaderTest.php	LoaderTest::testLoadFromFile	ported	tests/loader_test.rs::testLoadFromFile
