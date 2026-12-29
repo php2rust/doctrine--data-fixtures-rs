@@ -26,6 +26,7 @@ use php2rs_doctrine_phpcr_odm::document::Folder;
 use php2rs_doctrine_phpcr_odm::mapping::driver::AttributeDriver;
 use php2rs_doctrine_phpcr_odm::{
     Configuration, DocumentManager, DocumentManagerInterface, NodeTypeRegistrator,
+    document_manager_of,
 };
 use php2rs_jackalope_jackalope_doctrine_dbal::{
     Parameters, RepositoryFactoryDoctrineDbal, RepositorySchema, RepositorySchemaOptions,
@@ -132,6 +133,9 @@ impl FixtureInterface for MockFixture {
         &'a self,
         manager: &'a Arc<dyn ObjectManager>,
     ) -> BoxFuture<'a, Result<(), Thrown>> {
+        // A PHPCR fixture gets at the methods of the document manager.
+        let dm = document_manager_of(Arc::clone(manager)).unwrap();
+        assert!(same(manager, &dm));
         self.0.lock().unwrap().push(Arc::clone(manager));
         Box::pin(async { Ok(()) })
     }

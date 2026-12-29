@@ -35,6 +35,8 @@ pub trait FixtureInterface: Send + Sync {
     /// The methods of `ObjectManager` finish at once, which only
     /// synchronous database drivers do; `entity_manager_of()` of the ORM
     /// port gives the entity manager, whose methods can be awaited.
+    /// `document_manager_of()` of the PHPCR ODM port gives the document
+    /// manager.
     fn load<'a>(&'a self, manager: &'a Arc<dyn ObjectManager>)
     -> BoxFuture<'a, Result<(), Thrown>>;
 
